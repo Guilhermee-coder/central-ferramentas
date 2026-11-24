@@ -1,331 +1,340 @@
-
+import AuthPanel from "./components/AuthPanel";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
-
 /*
- * CENTRAL — protótipo de produto, sem nome comercial definitivo.
- * Sem backend: os dados de orçamento e planilha ficam neste navegador.
- * O PDF é produzido pela impressão do navegador (Salvar como PDF).
+ * Central de Ferramentas V3 — autenticação integrada via AuthPanel.
+ * Orçamentos e planilhas permanecem salvos localmente.
+ * Exportação PDF continua pela impressão do navegador.
  */
-
 const MENU = [
-  { id: "inicio", label: "Visão geral", icon: "home" },
-  { id: "orcamentos", label: "Orçamentos", icon: "file" },
-  { id: "planilhas", label: "Planilhas", icon: "table" },
-  { id: "calculadora", label: "Calculadora", icon: "percent" },
-  { id: "imagens", label: "Imagens para PDF", icon: "image" },
+    { id: "inicio", label: "Visão geral", icon: "home" },
+    { id: "orcamentos", label: "Orçamentos", icon: "file" },
+    { id: "planilhas", label: "Planilhas", icon: "table" },
+    { id: "calculadora", label: "Calculadora", icon: "percent" },
+    { id: "imagens", label: "Imagens para PDF", icon: "image" },
 ];
-
 const CATALOGO = [
-  {
-    id: "orcamentos",
-    number: "01",
-    category: "Documentos",
-    title: "Orçamentos",
-    description: "Propostas bem apresentadas, com itens, valores e condições.",
-    icon: "file",
-    detail: "Impressão em PDF",
-  },
-  {
-    id: "planilhas",
-    number: "02",
-    category: "Organização",
-    title: "Planilha de custos",
-    description: "Uma tabela prática para organizar quantidades e despesas.",
-    icon: "table",
-    detail: "Exportação CSV",
-  },
-  {
-    id: "calculadora",
-    number: "03",
-    category: "Cálculos",
-    title: "Porcentagens",
-    description: "Descontos, acréscimos e cálculo de percentuais.",
-    icon: "percent",
-    detail: "Resultado imediato",
-  },
-  {
-    id: "imagens",
-    number: "04",
-    category: "Documentos",
-    title: "Imagens para PDF",
-    description: "Reúna fotos e imagens em um único documento.",
-    icon: "image",
-    detail: "Impressão em PDF",
-  },
+    {
+        id: "orcamentos",
+        number: "01",
+        category: "Documentos",
+        title: "Orçamentos",
+        description: "Propostas bem apresentadas, com itens, valores e condições.",
+        icon: "file",
+        detail: "Impressão em PDF",
+    },
+    {
+        id: "planilhas",
+        number: "02",
+        category: "Organização",
+        title: "Planilha de custos",
+        description: "Uma tabela prática para organizar quantidades e despesas.",
+        icon: "table",
+        detail: "Exportação CSV",
+    },
+    {
+        id: "calculadora",
+        number: "03",
+        category: "Cálculos",
+        title: "Porcentagens",
+        description: "Descontos, acréscimos e cálculo de percentuais.",
+        icon: "percent",
+        detail: "Resultado imediato",
+    },
+    {
+        id: "imagens",
+        number: "04",
+        category: "Documentos",
+        title: "Imagens para PDF",
+        description: "Reúna fotos e imagens em um único documento.",
+        icon: "image",
+        detail: "Impressão em PDF",
+    },
 ];
-
 const iconPaths = {
-  home: (
-    <>
-      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
-      <path d="M9 21v-8h6v8" />
-    </>
-  ),
-  file: (
-    <>
-      <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
-      <path d="M13 2v7h7M8 13h8M8 17h8" />
-    </>
-  ),
-  table: (
-    <>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M3 10h18M9 10v10M15 10v10" />
-    </>
-  ),
-  percent: (
-    <>
-      <circle cx="6" cy="6" r="2" />
-      <circle cx="18" cy="18" r="2" />
-      <path d="M4 20 20 4" />
-    </>
-  ),
-  image: (
-    <>
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <circle cx="8.5" cy="8.5" r="1.5" />
-      <path d="m21 15-5-5L5 21" />
-    </>
-  ),
-  search: (
-    <>
-      <circle cx="11" cy="11" r="7" />
-      <path d="m16 16 5 5" />
-    </>
-  ),
-  arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
-  plus: <path d="M12 5v14M5 12h14" />,
-  trash: (
-    <>
-      <path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6M10 10v7m4-7v7" />
-    </>
-  ),
-  download: (
-    <>
-      <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" />
-    </>
-  ),
-  print: (
-    <>
-      <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-      <path d="M6 14h12v8H6z" />
-    </>
-  ),
-  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
-  up: <path d="M12 19V5m-6 6 6-6 6 6" />,
-  down: <path d="M12 5v14m-6-6 6 6 6-6" />,
-  check: <path d="m4 12 5 5L20 6" />,
+    home: (<>
+
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+
+      <path d="M9 21v-8h6v8"/>
+
+    </>),
+    file: (<>
+
+      <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+
+      <path d="M13 2v7h7M8 13h8M8 17h8"/>
+
+    </>),
+    table: (<>
+
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+
+      <path d="M3 10h18M9 10v10M15 10v10"/>
+
+    </>),
+    percent: (<>
+
+      <circle cx="6" cy="6" r="2"/>
+
+      <circle cx="18" cy="18" r="2"/>
+
+      <path d="M4 20 20 4"/>
+
+    </>),
+    image: (<>
+
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+
+      <circle cx="8.5" cy="8.5" r="1.5"/>
+
+      <path d="m21 15-5-5L5 21"/>
+
+    </>),
+    search: (<>
+
+      <circle cx="11" cy="11" r="7"/>
+
+      <path d="m16 16 5 5"/>
+
+    </>),
+    arrow: <path d="M5 12h14m-6-6 6 6-6 6"/>,
+    plus: <path d="M12 5v14M5 12h14"/>,
+    trash: (<>
+
+      <path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6M10 10v7m4-7v7"/>
+
+    </>),
+    download: (<>
+
+      <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>
+
+    </>),
+    print: (<>
+
+      <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+
+      <path d="M6 14h12v8H6z"/>
+
+    </>),
+    menu: <path d="M4 7h16M4 12h16M4 17h16"/>,
+    up: <path d="M12 19V5m-6 6 6-6 6 6"/>,
+    down: <path d="M12 5v14m-6-6 6 6 6-6"/>,
+    check: <path d="m4 12 5 5L20 6"/>,
 };
-
 function Icon({ name, size = 19, ...props }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      {iconPaths[name] || iconPaths.file}
-    </svg>
-  );
-}
+    return (<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
 
-const brl = (value) =>
-  new Intl.NumberFormat("pt-BR", {
+      {iconPaths[name] || iconPaths.file}
+
+    </svg>);
+}
+const brl = (value) => new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency: "BRL",
-  }).format(Number.isFinite(Number(value)) ? Number(value) : 0);
-
+}).format(Number.isFinite(Number(value)) ? Number(value) : 0);
 const n = (value) => Math.max(0, Number(value) || 0);
-
-const uid = () =>
-  `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-
+const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 const isoToday = () => {
-  const date = new Date();
-
-  return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0"),
-  ].join("-");
+    const date = new Date();
+    return [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0"),
+    ].join("-");
 };
-
 const ptDate = (date) => {
-  if (!date) return "—";
-
-  const [year, month, day] = date.split("-");
-  return year && month && day
-    ? `${day}/${month}/${year}`
-    : date;
+    if (!date)
+        return "—";
+    const [year, month, day] = date.split("-");
+    return year && month && day
+        ? `${day}/${month}/${year}`
+        : date;
 };
-
 const initialQuote = {
-  company: "",
-  customer: "",
-  title: "Proposta de serviços",
-  number: "001",
-  date: isoToday(),
-  valid: "15",
-  notes: "Valores sujeitos à aprovação. Prazos a combinar.",
-  discount: "0",
-  lines: [
-    {
-      id: "q1",
-      description: "Serviço ou produto",
-      quantity: "1",
-      price: "0",
-    },
-  ],
+    company: "",
+    customer: "",
+    title: "Proposta de serviços",
+    number: "001",
+    date: isoToday(),
+    valid: "15",
+    notes: "Valores sujeitos à aprovação. Prazos a combinar.",
+    discount: "0",
+    lines: [
+        {
+            id: "q1",
+            description: "Serviço ou produto",
+            quantity: "1",
+            price: "0",
+        },
+    ],
 };
-
 const initialRows = [
-  { id: "s1", name: "", quantity: "1", price: "0" },
-  { id: "s2", name: "", quantity: "1", price: "0" },
+    { id: "s1", name: "", quantity: "1", price: "0" },
+    { id: "s2", name: "", quantity: "1", price: "0" },
 ];
-
 function readSaved(key, fallback) {
-  try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return value && typeof value === "object"
-      ? value
-      : fallback;
-  } catch {
-    return fallback;
-  }
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return value && typeof value === "object"
+            ? value
+            : fallback;
+    }
+    catch {
+        return fallback;
+    }
 }
+function Button({ children, icon, variant = "primary", ...props }) {
+    return (<button className={`button button--${variant}`} {...props}>
 
-function Button({
-  children,
-  icon,
-  variant = "primary",
-  ...props
-}) {
-  return (
-    <button className={`button button--${variant}`} {...props}>
-      {icon && <Icon name={icon} size={17} />}
+      {icon && <Icon name={icon} size={17}/>}
+
       {children}
-    </button>
-  );
-}
 
+    </button>);
+}
 function Field({ label, hint, ...props }) {
-  return (
-    <label className="field">
-      <span>{label}</span>
-      <input {...props} />
-      {hint && <small>{hint}</small>}
-    </label>
-  );
-}
+    return (<label className="field">
 
-function PageHeading({
-  eyebrow,
-  title,
-  description,
-  actions,
-}) {
-  return (
-    <div className="page-heading">
+      <span>{label}</span>
+
+      <input {...props}/>
+
+      {hint && <small>{hint}</small>}
+
+    </label>);
+}
+function PageHeading({ eyebrow, title, description, actions, }) {
+    return (<div className="page-heading">
+
       <div>
+
         <p className="eyebrow">{eyebrow}</p>
+
         <h1>{title}</h1>
+
         <p className="page-description">{description}</p>
+
       </div>
 
-      {actions && (
-        <div className="page-actions">{actions}</div>
-      )}
-    </div>
-  );
+      {actions && (<div className="page-actions">{actions}</div>)}
+
+    </div>);
 }
-
 /* =========================================
-   DOCUMENTO PROFISSIONAL
-========================================= */
 
-function QuoteDocument({
-  quote,
-  total,
-  subtotal,
-  discount,
-}) {
-  return (
-    <article
-      className="document-paper"
-      aria-label="Prévia da proposta comercial"
-    >
-      <div className="paper-topline" />
+   DOCUMENTO PROFISSIONAL
+
+========================================= */
+function QuoteDocument({ quote, total, subtotal, discount, }) {
+    return (<article className="document-paper" aria-label="Prévia da proposta comercial">
+
+      <div className="paper-topline"/>
 
       <div className="paper-head">
+
         <div className="paper-brand">
+
           <span className="paper-brand-mark">
+
             {(quote.company || "E")
-              .slice(0, 1)
-              .toUpperCase()}
+            .slice(0, 1)
+            .toUpperCase()}
+
           </span>
 
           <div>
+
             <strong>{quote.company || "Sua empresa"}</strong>
+
             <small>PROPOSTA COMERCIAL</small>
+
           </div>
+
         </div>
 
         <div className="paper-id">
+
           <span>DOCUMENTO</span>
+
           <strong>#{quote.number || "001"}</strong>
+
         </div>
+
       </div>
 
       <div className="paper-title-block">
+
         <p>PROPOSTA / SERVIÇOS</p>
+
         <h2>{quote.title || "Proposta de serviços"}</h2>
+
       </div>
 
       <div className="paper-meta">
+
         <div>
+
           <span>PREPARADO PARA</span>
+
           <strong>
+
             {quote.customer || "Nome do cliente"}
+
           </strong>
+
         </div>
 
         <div>
+
           <span>DATA DE EMISSÃO</span>
+
           <strong>{ptDate(quote.date)}</strong>
+
         </div>
 
         <div>
+
           <span>VALIDADE</span>
+
           <strong>{n(quote.valid)} dias</strong>
+
         </div>
+
       </div>
 
       <table className="paper-table">
+
         <thead>
+
           <tr>
+
             <th>DESCRIÇÃO</th>
+
             <th>QTD.</th>
+
             <th>VALOR UNIT.</th>
+
             <th>TOTAL</th>
+
           </tr>
+
         </thead>
 
         <tbody>
-          {quote.lines.map((line, index) => (
-            <tr key={line.id}>
+
+          {quote.lines.map((line, index) => (<tr key={line.id}>
+
               <td>
+
                 <span className="paper-index">
+
                   {String(index + 1).padStart(2, "0")}
+
                 </span>{" "}
+
                 {line.description || "Item sem descrição"}
+
               </td>
 
               <td>{n(line.quantity)}</td>
@@ -333,1415 +342,1216 @@ function QuoteDocument({
               <td>{brl(n(line.price))}</td>
 
               <td>
+
                 {brl(n(line.quantity) * n(line.price))}
+
               </td>
-            </tr>
-          ))}
+
+            </tr>))}
+
         </tbody>
+
       </table>
 
       <div className="paper-summary">
-        <div className="paper-summary-spacer" />
+
+        <div className="paper-summary-spacer"/>
 
         <div className="paper-totals">
+
           <div>
+
             <span>Subtotal</span>
+
             <strong>{brl(subtotal)}</strong>
+
           </div>
 
           <div>
+
             <span>Desconto</span>
+
             <strong>− {brl(discount)}</strong>
+
           </div>
 
           <div className="paper-grand-total">
+
             <span>Total da proposta</span>
+
             <strong>{brl(total)}</strong>
+
           </div>
+
         </div>
+
       </div>
 
       <div className="paper-notes">
+
         <span>CONDIÇÕES E OBSERVAÇÕES</span>
+
         <p>
+
           {quote.notes ||
             "Nenhuma observação adicionada."}
+
         </p>
+
       </div>
 
       <div className="paper-footer">
+
         <span>{quote.company || "Sua empresa"}</span>
+
         <span>
+
           Proposta #{quote.number || "001"} ·{" "}
+
           {ptDate(quote.date)}
+
         </span>
+
       </div>
-    </article>
-  );
+
+    </article>);
 }
-
 /* =========================================
+
    PÁGINA INICIAL
+
 ========================================= */
-
-function Home({
-  open,
-  setQuery,
-  query,
-  filter,
-  setFilter,
-  inputRef,
-}) {
-  const filtered = CATALOGO.filter(
-    (item) =>
-      (filter === "Todos" ||
+function Home({ open, setQuery, query, filter, setFilter, inputRef, }) {
+    const filtered = CATALOGO.filter((item) => (filter === "Todos" ||
         item.category === filter) &&
-      `${item.title} ${item.description} ${item.category}`
-        .toLowerCase()
-        .includes(query.toLowerCase())
-  );
+        `${item.title} ${item.description} ${item.category}`
+            .toLowerCase()
+            .includes(query.toLowerCase()));
+    return (<>
 
-  return (
-    <>
       <section className="home-intro">
+
         <div className="intro-copy">
+
           <p className="eyebrow">
-            <span className="eyebrow-line" />
+
+            <span className="eyebrow-line"/>
+
             SUA ÁREA DE TRABALHO
+
           </p>
 
           <h1>
+
             As ferramentas certas.
+
             <br />
+
             <em>No mesmo lugar.</em>
+
           </h1>
 
           <p>
+
             Do primeiro cálculo ao documento final.
+
             Um espaço claro para produzir, organizar
+
             e seguir em frente.
+
           </p>
 
-          <button
-            className="intro-link"
-            onClick={() => open("orcamentos")}
-          >
+          <button className="intro-link" onClick={() => open("orcamentos")}>
+
             Criar um orçamento
-            <Icon name="arrow" size={19} />
+
+            <Icon name="arrow" size={19}/>
+
           </button>
+
         </div>
 
         <div className="intro-aside">
+
           <div className="aside-line">
+
             <span>01 / ORGANIZE</span>
+
             <p>Dados bem estruturados.</p>
+
           </div>
 
           <div className="aside-line">
+
             <span>02 / PRODUZA</span>
+
             <p>Ferramentas sem distração.</p>
+
           </div>
 
           <div className="aside-line">
+
             <span>03 / ENTREGUE</span>
+
             <p>Resultados prontos para usar.</p>
+
           </div>
 
           <span className="aside-footnote">
+
             FEITO PARA O DIA A DIA
+
           </span>
+
         </div>
+
       </section>
 
-      <section
-        className="catalog"
-        aria-labelledby="catalog-title"
-      >
+      <section className="catalog" aria-labelledby="catalog-title">
+
         <div className="section-head">
+
           <div>
+
             <p className="eyebrow">BIBLIOTECA / 2026</p>
+
             <h2 id="catalog-title">
+
               Escolha o que precisa fazer.
+
             </h2>
+
           </div>
 
           <span>
+
             0{CATALOGO.length} ferramentas
+
           </span>
+
         </div>
 
         <div className="catalog-toolbar">
+
           <div className="tabs">
+
             {[
-              "Todos",
-              "Documentos",
-              "Organização",
-              "Cálculos",
-            ].map((option) => (
-              <button
-                key={option}
-                className={
-                  filter === option ? "active" : ""
-                }
-                onClick={() => setFilter(option)}
-              >
+            "Todos",
+            "Documentos",
+            "Organização",
+            "Cálculos",
+        ].map((option) => (<button key={option} className={filter === option ? "active" : ""} onClick={() => setFilter(option)}>
+
                 {option}
-              </button>
-            ))}
+
+              </button>))}
+
           </div>
 
           <label className="search-box">
-            <Icon name="search" size={17} />
 
-            <input
-              ref={inputRef}
-              aria-label="Buscar ferramenta"
-              placeholder="Buscar ferramenta"
-              value={query}
-              onChange={(event) =>
-                setQuery(event.target.value)
-              }
-            />
+            <Icon name="search" size={17}/>
+
+            <input ref={inputRef} aria-label="Buscar ferramenta" placeholder="Buscar ferramenta" value={query} onChange={(event) => setQuery(event.target.value)}/>
 
             <kbd>/</kbd>
+
           </label>
+
         </div>
 
         <div className="tool-list">
-          {filtered.map((item) => (
-            <button
-              key={item.id}
-              className="tool-row"
-              onClick={() => open(item.id)}
-            >
+
+          {filtered.map((item) => (<button key={item.id} className="tool-row" onClick={() => open(item.id)}>
+
               <span className="tool-number">
+
                 {item.number}
+
               </span>
 
               <span className="tool-glyph">
-                <Icon name={item.icon} size={22} />
+
+                <Icon name={item.icon} size={22}/>
+
               </span>
 
               <span className="tool-text">
+
                 <strong>{item.title}</strong>
+
                 <small>{item.description}</small>
+
               </span>
 
               <span className="tool-type">
+
                 {item.detail}
+
               </span>
 
               <span className="tool-action">
-                <Icon name="arrow" size={19} />
-              </span>
-            </button>
-          ))}
 
-          {filtered.length === 0 && (
-            <div className="empty-state">
+                <Icon name="arrow" size={19}/>
+
+              </span>
+
+            </button>))}
+
+          {filtered.length === 0 && (<div className="empty-state">
+
               Nenhuma ferramenta corresponde à pesquisa.
+
               Tente outro termo.
-            </div>
-          )}
+
+            </div>)}
+
         </div>
 
         <div className="catalog-foot">
+
           <span>SEM INSTALAÇÃO</span>
+
           <span>
+
             SEUS RASCUNHOS FICAM NESTE NAVEGADOR
+
           </span>
+
           <span>FEITO PARA DESKTOP E CELULAR</span>
+
         </div>
+
       </section>
-    </>
-  );
+
+    </>);
 }
-
 /* =========================================
+
    GERADOR DE ORÇAMENTOS
+
 ========================================= */
-
-function QuoteTool({
-  quote,
-  setQuote,
-  total,
-  subtotal,
-  discount,
-  print,
-}) {
-  const set = (key, value) =>
-    setQuote((old) => ({
-      ...old,
-      [key]: value,
+function QuoteTool({ quote, setQuote, total, subtotal, discount, print, }) {
+    const set = (key, value) => setQuote((old) => ({
+        ...old,
+        [key]: value,
     }));
-
-  const editLine = (id, key, value) =>
-    setQuote((old) => ({
-      ...old,
-      lines: old.lines.map((line) =>
-        line.id === id
-          ? { ...line, [key]: value }
-          : line
-      ),
+    const editLine = (id, key, value) => setQuote((old) => ({
+        ...old,
+        lines: old.lines.map((line) => line.id === id
+            ? { ...line, [key]: value }
+            : line),
     }));
-
-  const addLine = () =>
-    setQuote((old) => ({
-      ...old,
-      lines: [
-        ...old.lines,
-        {
-          id: uid(),
-          description: "",
-          quantity: "1",
-          price: "0",
-        },
-      ],
+    const addLine = () => setQuote((old) => ({
+        ...old,
+        lines: [
+            ...old.lines,
+            {
+                id: uid(),
+                description: "",
+                quantity: "1",
+                price: "0",
+            },
+        ],
     }));
-
-  const removeLine = (id) =>
-    setQuote((old) => ({
-      ...old,
-      lines:
-        old.lines.length === 1
-          ? old.lines
-          : old.lines.filter((line) => line.id !== id),
+    const removeLine = (id) => setQuote((old) => ({
+        ...old,
+        lines: old.lines.length === 1
+            ? old.lines
+            : old.lines.filter((line) => line.id !== id),
     }));
+    return (<>
 
-  return (
-    <>
-      <PageHeading
-        eyebrow="DOCUMENTOS / 01"
-        title="Um orçamento que representa seu trabalho."
-        description="Preencha os dados, confira a composição e exporte uma proposta limpa e pronta para apresentar."
-        actions={
-          <Button icon="print" onClick={print}>
+      <PageHeading eyebrow="DOCUMENTOS / 01" title="Um orçamento que representa seu trabalho." description="Preencha os dados, confira a composição e exporte uma proposta limpa e pronta para apresentar." actions={<Button icon="print" onClick={print}>
+
             Exportar em PDF
-          </Button>
-        }
-      />
+
+          </Button>}/>
 
       <div className="workspace-grid">
-        <section
-          className="editor"
-          aria-label="Editar orçamento"
-        >
+
+        <section className="editor" aria-label="Editar orçamento">
+
           <div className="editor-head">
+
             <div>
+
               <span className="step-label">ETAPA 01</span>
+
               <h2>Informações da proposta</h2>
+
             </div>
 
             <span className="saved-indicator">
-              <Icon name="check" size={14} />
+
+              <Icon name="check" size={14}/>
+
               Rascunho local
+
             </span>
+
           </div>
 
           <div className="editor-body">
-            <div className="form-grid two">
-              <Field
-                label="Empresa ou profissional"
-                placeholder="Ex.: Atelier Silva"
-                value={quote.company}
-                onChange={(e) =>
-                  set("company", e.target.value)
-                }
-              />
 
-              <Field
-                label="Cliente"
-                placeholder="Ex.: Maria Oliveira"
-                value={quote.customer}
-                onChange={(e) =>
-                  set("customer", e.target.value)
-                }
-              />
+            <div className="form-grid two">
+
+              <Field label="Empresa ou profissional" placeholder="Ex.: Atelier Silva" value={quote.company} onChange={(e) => set("company", e.target.value)}/>
+
+              <Field label="Cliente" placeholder="Ex.: Maria Oliveira" value={quote.customer} onChange={(e) => set("customer", e.target.value)}/>
+
             </div>
 
-            <Field
-              label="Título da proposta"
-              value={quote.title}
-              maxLength={80}
-              onChange={(e) =>
-                set("title", e.target.value)
-              }
-            />
+            <Field label="Título da proposta" value={quote.title} maxLength={80} onChange={(e) => set("title", e.target.value)}/>
 
             <div className="form-grid three">
-              <Field
-                label="Número"
-                value={quote.number}
-                onChange={(e) =>
-                  set("number", e.target.value)
-                }
-              />
 
-              <Field
-                label="Data"
-                type="date"
-                value={quote.date}
-                onChange={(e) =>
-                  set("date", e.target.value)
-                }
-              />
+              <Field label="Número" value={quote.number} onChange={(e) => set("number", e.target.value)}/>
 
-              <Field
-                label="Validade (dias)"
-                type="number"
-                min="0"
-                value={quote.valid}
-                onChange={(e) =>
-                  set("valid", e.target.value)
-                }
-              />
+              <Field label="Data" type="date" value={quote.date} onChange={(e) => set("date", e.target.value)}/>
+
+              <Field label="Validade (dias)" type="number" min="0" value={quote.valid} onChange={(e) => set("valid", e.target.value)}/>
+
             </div>
 
             <div className="divider-label">
+
               <span>ETAPA 02</span>
+
               <strong>Produtos e serviços</strong>
+
             </div>
 
             <div className="editor-lines">
-              {quote.lines.map((line, index) => (
-                <div className="line-edit" key={line.id}>
+
+              {quote.lines.map((line, index) => (<div className="line-edit" key={line.id}>
+
                   <div className="line-label">
+
                     <span>
+
                       ITEM{" "}
-                      {String(index + 1).padStart(
-                        2,
-                        "0"
-                      )}
+
+                      {String(index + 1).padStart(2, "0")}
+
                     </span>
 
-                    <button
-                      aria-label={`Remover item ${index + 1}`}
-                      onClick={() => removeLine(line.id)}
-                      disabled={quote.lines.length === 1}
-                    >
-                      <Icon name="trash" size={16} />
+                    <button aria-label={`Remover item ${index + 1}`} onClick={() => removeLine(line.id)} disabled={quote.lines.length === 1}>
+
+                      <Icon name="trash" size={16}/>
+
                     </button>
+
                   </div>
 
-                  <Field
-                    label="Descrição"
-                    placeholder="Descreva o serviço ou produto"
-                    value={line.description}
-                    onChange={(e) =>
-                      editLine(
-                        line.id,
-                        "description",
-                        e.target.value
-                      )
-                    }
-                  />
+                  <Field label="Descrição" placeholder="Descreva o serviço ou produto" value={line.description} onChange={(e) => editLine(line.id, "description", e.target.value)}/>
 
                   <div className="form-grid two">
-                    <Field
-                      label="Quantidade"
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={line.quantity}
-                      onChange={(e) =>
-                        editLine(
-                          line.id,
-                          "quantity",
-                          e.target.value
-                        )
-                      }
-                    />
 
-                    <Field
-                      label="Valor unitário (R$)"
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={line.price}
-                      onChange={(e) =>
-                        editLine(
-                          line.id,
-                          "price",
-                          e.target.value
-                        )
-                      }
-                    />
+                    <Field label="Quantidade" type="number" min="0" step="0.01" value={line.quantity} onChange={(e) => editLine(line.id, "quantity", e.target.value)}/>
+
+                    <Field label="Valor unitário (R$)" type="number" min="0" step="0.01" value={line.price} onChange={(e) => editLine(line.id, "price", e.target.value)}/>
+
                   </div>
-                </div>
-              ))}
+
+                </div>))}
+
             </div>
 
-            <Button
-              variant="outline"
-              icon="plus"
-              onClick={addLine}
-            >
+            <Button variant="outline" icon="plus" onClick={addLine}>
+
               Adicionar item
+
             </Button>
 
             <div className="divider-label">
+
               <span>ETAPA 03</span>
+
               <strong>Acabamento</strong>
+
             </div>
 
-            <Field
-              label="Desconto (R$)"
-              type="number"
-              min="0"
-              step="0.01"
-              value={quote.discount}
-              onChange={(e) =>
-                set("discount", e.target.value)
-              }
-            />
+            <Field label="Desconto (R$)" type="number" min="0" step="0.01" value={quote.discount} onChange={(e) => set("discount", e.target.value)}/>
 
             <label className="field">
+
               <span>Condições e observações</span>
 
-              <textarea
-                rows="3"
-                value={quote.notes}
-                onChange={(e) =>
-                  set("notes", e.target.value)
-                }
-              />
+              <textarea rows="3" value={quote.notes} onChange={(e) => set("notes", e.target.value)}/>
+
             </label>
 
             <div className="editor-total">
+
               <span>TOTAL DA PROPOSTA</span>
+
               <strong>{brl(total)}</strong>
+
             </div>
 
             <Button icon="print" onClick={print}>
+
               Salvar como PDF
+
             </Button>
 
             <p className="micro-note">
+
               Use a opção “Salvar como PDF” na janela
+
               de impressão. O documento é criado no
+
               seu próprio navegador.
+
             </p>
+
           </div>
+
         </section>
 
-        <section
-          className="preview-panel"
-          aria-label="Prévia de impressão"
-        >
+        <section className="preview-panel" aria-label="Prévia de impressão">
+
           <div className="preview-heading">
+
             <div>
+
               <span className="step-label">
+
                 VISUALIZAÇÃO
+
               </span>
+
               <h2>Prévia do documento</h2>
+
             </div>
 
             <span>A4</span>
+
           </div>
 
           <div className="preview-stage">
-            <QuoteDocument
-              quote={quote}
-              total={total}
-              subtotal={subtotal}
-              discount={discount}
-            />
+
+            <QuoteDocument quote={quote} total={total} subtotal={subtotal} discount={discount}/>
+
           </div>
+
         </section>
+
       </div>
-    </>
-  );
+
+    </>);
 }
-
 /* =========================================
+
    PLANILHA DE CUSTOS
+
 ========================================= */
-
 function SheetTool({ rows, setRows }) {
-  const update = (id, key, value) =>
-    setRows((old) =>
-      old.map((row) =>
-        row.id === id
-          ? { ...row, [key]: value }
-          : row
-      )
-    );
+    const update = (id, key, value) => setRows((old) => old.map((row) => row.id === id
+        ? { ...row, [key]: value }
+        : row));
+    const total = rows.reduce((sum, row) => sum + n(row.quantity) * n(row.price), 0);
+    const exportCsv = () => {
+      
+const safe = (value) => {
+  let text = String(value ?? "");
 
-  const total = rows.reduce(
-    (sum, row) =>
-      sum + n(row.quantity) * n(row.price),
-    0
-  );
+  // Protege contra fórmulas em arquivos CSV.
+  const primeiro = text.trimStart().charAt(0);
 
-  const exportCsv = () => {
-    const safe = (value) => {
-      let text = String(value ?? "");
+  if (["=", "+", "-", "@"].includes(primeiro)) {
+    text = "'" + text;
+  }
 
-      // Impede que textos sejam interpretados
-      // como fórmulas ao abrir a planilha.
-      if (/^[=+@\-\t\r]/.test(text)) {
-        text = `'${text}`;
-      }
+  return '"' + text.replace(/"/g, '""') + '"';
+};
 
-      return `"${text.replace(/"/g, '""')}"`;
+        const lines = [
+            "Item;Quantidade;Valor unitário;Total",
+            ...rows.map((r) => [
+                r.name,
+                n(r.quantity),
+                n(r.price).toFixed(2),
+                (n(r.quantity) * n(r.price)).toFixed(2),
+            ]
+                .map(safe)
+                .join(";")),
+            `TOTAL;;;${total.toFixed(2)}`,
+        ];
+        const blob = new Blob(["\ufeff", lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = "planilha-custos.csv";
+        anchor.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
     };
+    return (<>
 
-    const lines = [
-      "Item;Quantidade;Valor unitário;Total",
-      ...rows.map((r) =>
-        [
-          r.name,
-          n(r.quantity),
-          n(r.price).toFixed(2),
-          (n(r.quantity) * n(r.price)).toFixed(2),
-        ]
-          .map(safe)
-          .join(";")
-      ),
-      `TOTAL;;;${total.toFixed(2)}`,
-    ];
+      <PageHeading eyebrow="ORGANIZAÇÃO / 02" title="Os números, sob controle." description="Monte uma planilha simples de itens e custos. Ela é salva no navegador e pode ser exportada para Excel ou Google Sheets." actions={<Button icon="download" onClick={exportCsv}>
 
-    const blob = new Blob(
-      ["\ufeff", lines.join("\r\n")],
-      { type: "text/csv;charset=utf-8" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "planilha-custos.csv";
-    anchor.click();
-
-    setTimeout(() => URL.revokeObjectURL(url), 3000);
-  };
-
-  return (
-    <>
-      <PageHeading
-        eyebrow="ORGANIZAÇÃO / 02"
-        title="Os números, sob controle."
-        description="Monte uma planilha simples de itens e custos. Ela é salva no navegador e pode ser exportada para Excel ou Google Sheets."
-        actions={
-          <Button
-            icon="download"
-            onClick={exportCsv}
-          >
             Exportar CSV
-          </Button>
-        }
-      />
+
+          </Button>}/>
 
       <div className="sheet-layout">
+
         <div className="sheet-main">
+
           <div className="section-strip">
+
             <span>PLANILHA / CUSTOS</span>
+
             <span>{rows.length} itens</span>
+
           </div>
 
           <div className="sheet-scroll">
+
             <table className="sheet-table">
+
               <thead>
+
                 <tr>
+
                   <th>#</th>
+
                   <th>Descrição do item</th>
+
                   <th>Quantidade</th>
+
                   <th>Valor un. (R$)</th>
+
                   <th>Subtotal</th>
-                  <th aria-label="Excluir" />
+
+                  <th aria-label="Excluir"/>
+
                 </tr>
+
               </thead>
 
               <tbody>
-                {rows.map((row, index) => (
-                  <tr key={row.id}>
+
+                {rows.map((row, index) => (<tr key={row.id}>
+
                     <td className="sheet-index">
+
                       {String(index + 1).padStart(2, "0")}
+
                     </td>
 
                     <td>
-                      <input
-                        aria-label={`Descrição ${index + 1}`}
-                        placeholder="Nome do item"
-                        value={row.name}
-                        onChange={(e) =>
-                          update(
-                            row.id,
-                            "name",
-                            e.target.value
-                          )
-                        }
-                      />
+
+                      <input aria-label={`Descrição ${index + 1}`} placeholder="Nome do item" value={row.name} onChange={(e) => update(row.id, "name", e.target.value)}/>
+
                     </td>
 
                     <td>
-                      <input
-                        aria-label={`Quantidade ${index + 1}`}
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={row.quantity}
-                        onChange={(e) =>
-                          update(
-                            row.id,
-                            "quantity",
-                            e.target.value
-                          )
-                        }
-                      />
+
+                      <input aria-label={`Quantidade ${index + 1}`} type="number" min="0" step="0.01" value={row.quantity} onChange={(e) => update(row.id, "quantity", e.target.value)}/>
+
                     </td>
 
                     <td>
-                      <input
-                        aria-label={`Valor ${index + 1}`}
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={row.price}
-                        onChange={(e) =>
-                          update(
-                            row.id,
-                            "price",
-                            e.target.value
-                          )
-                        }
-                      />
+
+                      <input aria-label={`Valor ${index + 1}`} type="number" min="0" step="0.01" value={row.price} onChange={(e) => update(row.id, "price", e.target.value)}/>
+
                     </td>
 
                     <td className="sheet-money">
-                      {brl(
-                        n(row.quantity) * n(row.price)
-                      )}
+
+                      {brl(n(row.quantity) * n(row.price))}
+
                     </td>
 
                     <td>
-                      <button
-                        className="icon-button"
-                        aria-label={`Excluir linha ${index + 1}`}
-                        onClick={() =>
-                          setRows((old) =>
-                            old.filter(
-                              (r) => r.id !== row.id
-                            )
-                          )
-                        }
-                      >
-                        <Icon name="trash" size={16} />
+
+                      <button className="icon-button" aria-label={`Excluir linha ${index + 1}`} onClick={() => setRows((old) => old.filter((r) => r.id !== row.id))}>
+
+                        <Icon name="trash" size={16}/>
+
                       </button>
+
                     </td>
-                  </tr>
-                ))}
+
+                  </tr>))}
+
               </tbody>
+
             </table>
+
           </div>
 
           <div className="sheet-bottom">
-            <Button
-              variant="outline"
-              icon="plus"
-              onClick={() =>
-                setRows((old) => [
-                  ...old,
-                  {
-                    id: uid(),
-                    name: "",
-                    quantity: "1",
-                    price: "0",
-                  },
-                ])
-              }
-            >
+
+            <Button variant="outline" icon="plus" onClick={() => setRows((old) => [
+            ...old,
+            {
+                id: uid(),
+                name: "",
+                quantity: "1",
+                price: "0",
+            },
+        ])}>
+
               Nova linha
+
             </Button>
 
             <div>
+
               <small>TOTAL GERAL</small>
+
               <strong>{brl(total)}</strong>
+
             </div>
+
           </div>
+
         </div>
 
         <aside className="sheet-aside">
+
           <p className="eyebrow">COMO FUNCIONA</p>
 
           <h3>Preencha. Calcule. Exporte.</h3>
 
           <p>
+
             Os valores são recalculados em tempo real.
+
             Ao exportar, você recebe um arquivo CSV
+
             que pode abrir em programas de planilha.
+
           </p>
 
-          <div className="aside-hairline" />
+          <div className="aside-hairline"/>
 
           <small>
+
             Os dados ficam salvos apenas neste navegador.
+
             Para guardar uma cópia, exporte seu arquivo.
+
           </small>
+
         </aside>
+
       </div>
-    </>
-  );
+
+    </>);
 }
-
 /* =========================================
+
    CALCULADORA
+
 ========================================= */
-
 function CalculatorTool() {
-  const [mode, setMode] = useState("discount");
-  const [value, setValue] = useState("250");
-  const [rate, setRate] = useState("12");
+    const [mode, setMode] = useState("discount");
+    const [value, setValue] = useState("250");
+    const [rate, setRate] = useState("12");
+    const base = n(value);
+    const p = n(rate);
+    const portion = (base * p) / 100;
+    const result = mode === "discount"
+        ? base - portion
+        : mode === "add"
+            ? base + portion
+            : portion;
+    const explanation = mode === "discount"
+        ? `Subtraindo ${p}% de ${brl(base)}.`
+        : mode === "add"
+            ? `Adicionando ${p}% a ${brl(base)}.`
+            : `Calculando ${p}% de ${brl(base)}.`;
+    return (<>
 
-  const base = n(value);
-  const p = n(rate);
-  const portion = (base * p) / 100;
-
-  const result =
-    mode === "discount"
-      ? base - portion
-      : mode === "add"
-        ? base + portion
-        : portion;
-
-  const explanation =
-    mode === "discount"
-      ? `Subtraindo ${p}% de ${brl(base)}.`
-      : mode === "add"
-        ? `Adicionando ${p}% a ${brl(base)}.`
-        : `Calculando ${p}% de ${brl(base)}.`;
-
-  return (
-    <>
-      <PageHeading
-        eyebrow="CÁLCULOS / 03"
-        title="Respostas claras, sem etapas extras."
-        description="Calcule descontos, acréscimos ou uma porcentagem de qualquer valor. Os resultados são atualizados imediatamente."
-      />
+      <PageHeading eyebrow="CÁLCULOS / 03" title="Respostas claras, sem etapas extras." description="Calcule descontos, acréscimos ou uma porcentagem de qualquer valor. Os resultados são atualizados imediatamente."/>
 
       <div className="calc-shell">
+
         <div className="calc-left">
+
           <p className="step-label">TIPO DE CÁLCULO</p>
 
           <div className="calc-modes">
+
             {[
-              ["discount", "Desconto"],
-              ["add", "Acréscimo"],
-              ["part", "Percentual de um valor"],
-            ].map(([id, label]) => (
-              <button
-                key={id}
-                className={
-                  mode === id ? "selected" : ""
-                }
-                onClick={() => setMode(id)}
-              >
+            ["discount", "Desconto"],
+            ["add", "Acréscimo"],
+            ["part", "Percentual de um valor"],
+        ].map(([id, label]) => (<button key={id} className={mode === id ? "selected" : ""} onClick={() => setMode(id)}>
+
                 {label}
-              </button>
-            ))}
+
+              </button>))}
+
           </div>
 
           <div className="form-grid two">
-            <Field
-              label="Valor base (R$)"
-              type="number"
-              min="0"
-              step="0.01"
-              value={value}
-              onChange={(e) =>
-                setValue(e.target.value)
-              }
-            />
 
-            <Field
-              label="Porcentagem (%)"
-              type="number"
-              min="0"
-              step="0.01"
-              value={rate}
-              onChange={(e) =>
-                setRate(e.target.value)
-              }
-            />
+            <Field label="Valor base (R$)" type="number" min="0" step="0.01" value={value} onChange={(e) => setValue(e.target.value)}/>
+
+            <Field label="Porcentagem (%)" type="number" min="0" step="0.01" value={rate} onChange={(e) => setRate(e.target.value)}/>
+
           </div>
 
           <div className="calc-explanation">
+
             {explanation}
+
           </div>
+
         </div>
 
         <div className="calc-result">
+
           <span>RESULTADO</span>
+
           <strong>{brl(result)}</strong>
 
           <div>
+
             <span>Valor base</span>
+
             <b>{brl(base)}</b>
+
           </div>
 
           <div>
+
             <span>
+
               {mode === "part"
-                ? "Parcela calculada"
-                : "Variação"}
+            ? "Parcela calculada"
+            : "Variação"}
+
             </span>
+
             <b>{brl(portion)}</b>
+
           </div>
 
           <p>Cálculo local · Sem envio de dados</p>
+
         </div>
+
       </div>
-    </>
-  );
+
+    </>);
 }
-
 /* =========================================
+
    IMAGENS PARA PDF
+
 ========================================= */
-
-function ImageTool({
-  images,
-  setImages,
-  print,
-}) {
-  const input = useRef(null);
-
-  const addFiles = (event) => {
-    const files = [
-      ...(event.target.files || []),
-    ]
-      .filter((file) =>
-        file.type.startsWith("image/")
-      )
-      .slice(0, Math.max(0, 20 - images.length));
-
-    setImages((old) => [
-      ...old,
-      ...files.map((file) => ({
-        id: uid(),
-        name: file.name,
-        url: URL.createObjectURL(file),
-      })),
-    ]);
-
-    event.target.value = "";
-  };
-
-  const remove = (id) => {
-    const file = images.find(
-      (item) => item.id === id
-    );
-
-    if (file) {
-      URL.revokeObjectURL(file.url);
-    }
-
-    setImages((old) =>
-      old.filter((item) => item.id !== id)
-    );
-  };
-
-  const move = (id, direction) =>
-    setImages((old) => {
-      const copy = [...old];
-
-      const from = copy.findIndex(
-        (item) => item.id === id
-      );
-
-      const to = from + direction;
-
-      if (to < 0 || to >= copy.length) {
-        return old;
-      }
-
-      [copy[from], copy[to]] = [
-        copy[to],
-        copy[from],
-      ];
-
-      return copy;
-    });
-
-  return (
-    <>
-      <PageHeading
-        eyebrow="DOCUMENTOS / 04"
-        title="Suas imagens, em um só PDF."
-        description="Selecione imagens, ajuste a ordem das páginas e gere um documento pelo navegador. Nenhuma imagem é enviada para um servidor."
-        actions={
-          <Button
-            icon="print"
-            disabled={!images.length}
-            onClick={print}
-          >
-            Gerar PDF
-          </Button>
+function ImageTool({ images, setImages, print, }) {
+    const input = useRef(null);
+    const addFiles = (event) => {
+        const files = [
+            ...(event.target.files || []),
+        ]
+            .filter((file) => file.type.startsWith("image/"))
+            .slice(0, Math.max(0, 20 - images.length));
+        setImages((old) => [
+            ...old,
+            ...files.map((file) => ({
+                id: uid(),
+                name: file.name,
+                url: URL.createObjectURL(file),
+            })),
+        ]);
+        event.target.value = "";
+    };
+    const remove = (id) => {
+        const file = images.find((item) => item.id === id);
+        if (file) {
+            URL.revokeObjectURL(file.url);
         }
-      />
+        setImages((old) => old.filter((item) => item.id !== id));
+    };
+    const move = (id, direction) => setImages((old) => {
+        const copy = [...old];
+        const from = copy.findIndex((item) => item.id === id);
+        const to = from + direction;
+        if (to < 0 || to >= copy.length) {
+            return old;
+        }
+        [copy[from], copy[to]] = [
+            copy[to],
+            copy[from],
+        ];
+        return copy;
+    });
+    return (<>
+
+      <PageHeading eyebrow="DOCUMENTOS / 04" title="Suas imagens, em um só PDF." description="Selecione imagens, ajuste a ordem das páginas e gere um documento pelo navegador. Nenhuma imagem é enviada para um servidor." actions={<Button icon="print" disabled={!images.length} onClick={print}>
+
+            Gerar PDF
+
+          </Button>}/>
 
       <div className="image-workspace">
+
         <div className="upload-area">
+
           <div className="upload-glyph">
-            <Icon name="image" size={29} />
+
+            <Icon name="image" size={29}/>
+
           </div>
 
           <h2>Adicione suas imagens</h2>
 
           <p>
+
             JPG, PNG e outros formatos aceitos
+
             pelo navegador. Até 20 imagens por documento.
+
           </p>
 
-          <input
-            ref={input}
-            className="sr-only"
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={addFiles}
-          />
+          <input ref={input} className="sr-only" type="file" accept="image/*" multiple onChange={addFiles}/>
 
-          <Button
-            variant="outline"
-            icon="plus"
-            onClick={() =>
-              input.current?.click()
-            }
-          >
+          <Button variant="outline" icon="plus" onClick={() => input.current?.click()}>
+
             Escolher imagens
+
           </Button>
+
         </div>
 
         <div className="image-side">
+
           <div className="section-strip">
+
             <span>PÁGINAS DO DOCUMENTO</span>
+
             <span>{images.length} / 20</span>
+
           </div>
 
-          {images.length === 0 ? (
-            <div className="image-empty">
+          {images.length === 0 ? (<div className="image-empty">
+
               Suas páginas aparecerão aqui,
+
               na ordem em que serão exportadas.
-            </div>
-          ) : (
-            <div className="image-list">
-              {images.map((item, index) => (
-                <div
-                  className="image-row"
-                  key={item.id}
-                >
-                  <img src={item.url} alt="" />
+
+            </div>) : (<div className="image-list">
+
+              {images.map((item, index) => (<div className="image-row" key={item.id}>
+
+                  <img src={item.url} alt=""/>
 
                   <div>
+
                     <small>
+
                       PÁGINA {index + 1}
+
                     </small>
 
                     <strong title={item.name}>
+
                       {item.name}
+
                     </strong>
+
                   </div>
 
                   <div className="image-controls">
-                    <button
-                      aria-label={`Subir ${item.name}`}
-                      disabled={index === 0}
-                      onClick={() =>
-                        move(item.id, -1)
-                      }
-                    >
-                      <Icon name="up" size={17} />
+
+                    <button aria-label={`Subir ${item.name}`} disabled={index === 0} onClick={() => move(item.id, -1)}>
+
+                      <Icon name="up" size={17}/>
+
                     </button>
 
-                    <button
-                      aria-label={`Descer ${item.name}`}
-                      disabled={
-                        index === images.length - 1
-                      }
-                      onClick={() =>
-                        move(item.id, 1)
-                      }
-                    >
-                      <Icon name="down" size={17} />
+                    <button aria-label={`Descer ${item.name}`} disabled={index === images.length - 1} onClick={() => move(item.id, 1)}>
+
+                      <Icon name="down" size={17}/>
+
                     </button>
 
-                    <button
-                      aria-label={`Remover ${item.name}`}
-                      onClick={() =>
-                        remove(item.id)
-                      }
-                    >
-                      <Icon name="trash" size={17} />
+                    <button aria-label={`Remover ${item.name}`} onClick={() => remove(item.id)}>
+
+                      <Icon name="trash" size={17}/>
+
                     </button>
+
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
+
+                </div>))}
+
+            </div>)}
+
         </div>
+
       </div>
 
       <p className="micro-note below-note">
+
         O navegador exibirá a janela de impressão.
+
         Escolha “Salvar como PDF” e o formato A4.
+
         As imagens selecionadas não ficam salvas
+
         após fechar a página.
+
       </p>
-    </>
-  );
+
+    </>);
 }
-
 /* =========================================
+
    APLICAÇÃO PRINCIPAL
+
 ========================================= */
-
 export default function App() {
-  const [page, setPage] = useState("inicio");
-  const [drawer, setDrawer] = useState(false);
-
-  const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("Todos");
-
-  const [printMode, setPrintMode] = useState("quote");
-
-  const [quote, setQuote] = useState(() =>
-    readSaved("central-quote-v3", initialQuote)
-  );
-
-  const [rows, setRows] = useState(() =>
-    readSaved("central-sheet-v3", initialRows)
-  );
-
-  const [images, setImages] = useState([]);
-  const imageRef = useRef([]);
-  const searchRef = useRef(null);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        "central-quote-v3",
-        JSON.stringify(quote)
-      );
-    } catch {
-      // Armazenamento bloqueado.
-    }
-  }, [quote]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        "central-sheet-v3",
-        JSON.stringify(rows)
-      );
-    } catch {
-      // Armazenamento bloqueado.
-    }
-  }, [rows]);
-
-  useEffect(() => {
-    imageRef.current = images;
-  }, [images]);
-
-  useEffect(
-    () => () =>
-      imageRef.current.forEach((item) =>
-        URL.revokeObjectURL(item.url)
-      ),
-    []
-  );
-
-  useEffect(() => {
-    const handle = (event) => {
-      if (
-        event.key !== "/" ||
-        event.ctrlKey ||
-        event.altKey ||
-        event.metaKey ||
-        ["INPUT", "TEXTAREA"].includes(
-          document.activeElement?.tagName
-        )
-      ) {
-        return;
-      }
-
-      if (page === "inicio") {
-        event.preventDefault();
-        searchRef.current?.focus();
-      }
+    const [page, setPage] = useState("inicio");
+    const [drawer, setDrawer] = useState(false);
+    const [search, setSearch] = useState("");
+    const [filter, setFilter] = useState("Todos");
+    const [printMode, setPrintMode] = useState("quote");
+    const [quote, setQuote] = useState(() => readSaved("central-quote-v3", initialQuote));
+    const [rows, setRows] = useState(() => readSaved("central-sheet-v3", initialRows));
+    const [images, setImages] = useState([]);
+    const imageRef = useRef([]);
+    const searchRef = useRef(null);
+    useEffect(() => {
+        try {
+            localStorage.setItem("central-quote-v3", JSON.stringify(quote));
+        }
+        catch {
+            // Armazenamento bloqueado.
+        }
+    }, [quote]);
+    useEffect(() => {
+        try {
+            localStorage.setItem("central-sheet-v3", JSON.stringify(rows));
+        }
+        catch {
+            // Armazenamento bloqueado.
+        }
+    }, [rows]);
+    useEffect(() => {
+        imageRef.current = images;
+    }, [images]);
+    useEffect(() => () => imageRef.current.forEach((item) => URL.revokeObjectURL(item.url)), []);
+    useEffect(() => {
+        const handle = (event) => {
+            if (event.key !== "/" ||
+                event.ctrlKey ||
+                event.altKey ||
+                event.metaKey ||
+                ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+                return;
+            }
+            if (page === "inicio") {
+                event.preventDefault();
+                searchRef.current?.focus();
+            }
+        };
+        window.addEventListener("keydown", handle);
+        return () => window.removeEventListener("keydown", handle);
+    }, [page]);
+    const subtotal = useMemo(() => (quote.lines || []).reduce((acc, line) => acc +
+        n(line.quantity) * n(line.price), 0), [quote.lines]);
+    const discount = Math.min(subtotal, n(quote.discount));
+    const total = Math.max(0, subtotal - discount);
+    const navigate = (id) => {
+        setPage(id);
+        setDrawer(false);
+        window.scrollTo({
+            top: 0,
+            behavior: "instant",
+        });
     };
-
-    window.addEventListener("keydown", handle);
-
-    return () =>
-      window.removeEventListener(
-        "keydown",
-        handle
-      );
-  }, [page]);
-
-  const subtotal = useMemo(
-    () =>
-      (quote.lines || []).reduce(
-        (acc, line) =>
-          acc +
-          n(line.quantity) * n(line.price),
-        0
-      ),
-    [quote.lines]
-  );
-
-  const discount = Math.min(
-    subtotal,
-    n(quote.discount)
-  );
-
-  const total = Math.max(
-    0,
-    subtotal - discount
-  );
-
-  const navigate = (id) => {
-    setPage(id);
-    setDrawer(false);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  };
-
-  const printQuote = () => {
-    setPrintMode("quote");
-
-    setTimeout(() => {
-      window.print();
-    }, 80);
-  };
-
-  const printImages = async () => {
-    if (!images.length) return;
-
-    await Promise.all(
-      images.map(
-        (item) =>
-          new Promise((resolve) => {
+    const printQuote = () => {
+        setPrintMode("quote");
+        setTimeout(() => {
+            window.print();
+        }, 80);
+    };
+    const printImages = async () => {
+        if (!images.length)
+            return;
+        await Promise.all(images.map((item) => new Promise((resolve) => {
             const image = new Image();
-
             image.onload = resolve;
             image.onerror = resolve;
             image.src = item.url;
-          })
-      )
-    );
+        })));
+        setPrintMode("images");
+        setTimeout(() => {
+            window.print();
+        }, 80);
+    };
+    const selected = MENU.find((item) => item.id === page)
+        ?.label || "Visão geral";
+    return (<>
 
-    setPrintMode("images");
-
-    setTimeout(() => {
-      window.print();
-    }, 80);
-  };
-
-  const selected =
-    MENU.find((item) => item.id === page)
-      ?.label || "Visão geral";
-
-  return (
-    <>
       <div className="app-shell">
-        <aside
-          className={`sidebar ${
-            drawer ? "sidebar--open" : ""
-          }`}
-        >
-          <button
-            className="brand"
-            onClick={() => navigate("inicio")}
-            aria-label="Página inicial"
-          >
+
+        <aside className={`sidebar ${drawer ? "sidebar--open" : ""}`}>
+
+          <button className="brand" onClick={() => navigate("inicio")} aria-label="Página inicial">
+
             <span className="brand-symbol">
+
               f<span>.</span>
+
             </span>
 
             <span className="brand-name">
+
               ferramentas
+
               <small>ESPAÇO DE TRABALHO</small>
+
             </span>
+
           </button>
 
           <div className="sidebar-group">
+
             <p className="nav-label">ESPAÇO</p>
 
             <nav aria-label="Navegação principal">
-              {MENU.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() =>
-                    navigate(item.id)
-                  }
-                  className={`nav-item ${
-                    page === item.id
-                      ? "nav-item--active"
-                      : ""
-                  }`}
-                >
-                  <Icon
-                    name={item.icon}
-                    size={18}
-                  />
+
+              {MENU.map((item) => (<button key={item.id} onClick={() => navigate(item.id)} className={`nav-item ${page === item.id
+                ? "nav-item--active"
+                : ""}`}>
+
+                  <Icon name={item.icon} size={18}/>
 
                   <span>{item.label}</span>
 
-                  {page === item.id && (
-                    <span className="nav-indicator" />
-                  )}
-                </button>
-              ))}
+                  {page === item.id && (<span className="nav-indicator"/>)}
+
+                </button>))}
+
             </nav>
+
           </div>
 
           <div className="sidebar-bottom">
+
             <div className="sidebar-note">
-              <span className="note-dot" />
+
+              <span className="note-dot"/>
 
               <strong>
+
                 Versão de desenvolvimento
+
               </strong>
 
               <p>
+
                 Ferramentas disponíveis para
+
                 testes. Não é um serviço
+
                 comercial ativo.
+
               </p>
+
             </div>
 
             <span className="sidebar-version">
+
               PROJETO / 003
+
             </span>
+
           </div>
+
         </aside>
 
-        {drawer && (
-          <button
-            className="drawer-overlay"
-            onClick={() => setDrawer(false)}
-            aria-label="Fechar navegação"
-          />
-        )}
+        {drawer && (<button className="drawer-overlay" onClick={() => setDrawer(false)} aria-label="Fechar navegação"/>)}
 
         <div className="app-content">
+
           <header className="app-topbar">
+
             <div className="topbar-left">
-              <button
-                className="mobile-menu"
-                aria-label="Abrir menu"
-                onClick={() =>
-                  setDrawer(true)
-                }
-              >
-                <Icon name="menu" />
+
+              <button className="mobile-menu" aria-label="Abrir menu" onClick={() => setDrawer(true)}>
+
+                <Icon name="menu"/>
+
               </button>
 
               <span className="breadcrumb">
+
                 Plataforma <span>/</span>{" "}
+
                 {selected}
+
               </span>
+
             </div>
 
             <div className="topbar-right">
+
               <span className="topbar-tag">
+
                 AMBIENTE LOCAL
+
               </span>
 
-              <span
-                className="topbar-avatar"
-                aria-hidden="true"
-              >
-                F
-              </span>
+              <AuthPanel />
+
             </div>
+
           </header>
 
           <main className="content-inner">
-            {page === "inicio" && (
-              <Home
-                open={navigate}
-                query={search}
-                setQuery={setSearch}
-                filter={filter}
-                setFilter={setFilter}
-                inputRef={searchRef}
-              />
-            )}
 
-            {page === "orcamentos" && (
-              <QuoteTool
-                quote={quote}
-                setQuote={setQuote}
-                total={total}
-                subtotal={subtotal}
-                discount={discount}
-                print={printQuote}
-              />
-            )}
+            {page === "inicio" && (<Home open={navigate} query={search} setQuery={setSearch} filter={filter} setFilter={setFilter} inputRef={searchRef}/>)}
 
-            {page === "planilhas" && (
-              <SheetTool
-                rows={rows}
-                setRows={setRows}
-              />
-            )}
+            {page === "orcamentos" && (<QuoteTool quote={quote} setQuote={setQuote} total={total} subtotal={subtotal} discount={discount} print={printQuote}/>)}
 
-            {page === "calculadora" && (
-              <CalculatorTool />
-            )}
+            {page === "planilhas" && (<SheetTool rows={rows} setRows={setRows}/>)}
 
-            {page === "imagens" && (
-              <ImageTool
-                images={images}
-                setImages={setImages}
-                print={printImages}
-              />
-            )}
+            {page === "calculadora" && (<CalculatorTool />)}
+
+            {page === "imagens" && (<ImageTool images={images} setImages={setImages} print={printImages}/>)}
+
           </main>
 
           <footer className="app-footer">
+
             <span>
+
               Ferramentas — nome provisório
+
             </span>
 
             <span>
+
               Protótipo independente · 2026
+
             </span>
+
           </footer>
+
         </div>
+
       </div>
 
-      <div
-        className="print-root"
-        aria-hidden="true"
-      >
-        {printMode === "quote" ? (
-          <QuoteDocument
-            quote={quote}
-            subtotal={subtotal}
-            total={total}
-            discount={discount}
-          />
-        ) : (
-          images.map((item, index) => (
-            <section
-              className="print-image-page"
-              key={item.id}
-            >
-              <img
-                src={item.url}
-                alt={`Página ${index + 1}`}
-              />
-            </section>
-          ))
-        )}
+      <div className="print-root" aria-hidden="true">
+
+        {printMode === "quote" ? (<QuoteDocument quote={quote} subtotal={subtotal} total={total} discount={discount}/>) : (images.map((item, index) => (<section className="print-image-page" key={item.id}>
+
+              <img src={item.url} alt={`Página ${index + 1}`}/>
+
+            </section>)))}
+
       </div>
-    </>
-  );
+
+    </>);
 }
