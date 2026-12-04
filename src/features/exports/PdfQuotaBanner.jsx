@@ -27,24 +27,24 @@ export default function PdfQuotaBanner({
           {loading ? "Verificando sua conta…" :
             !signedIn ? "Entre na sua conta para exportar" :
             premium ? "Premium · PDFs sem cota mensal" :
-            usage ? `${remaining} de 10 tentativas restantes neste mês` :
+            usage ? `${remaining} de 10 exportações restantes neste mês` :
             "Verificando sua cota de exportações"}
         </strong>
         <p>
           {premium ? "Sua assinatura ativa libera exportações pelos botões da plataforma." :
-            !signedIn ? "Crie uma conta grátis para acompanhar suas 10 tentativas mensais de PDF." :
+            !signedIn ? "Crie uma conta grátis para acompanhar suas 10 exportações mensais de PDF." :
             usage ? `Você usou ${usage.used}/10 neste mês. Nova cota em ${resetDate(usage.resetAt)}.` :
             "A cota é compartilhada entre orçamentos e imagens para PDF."}
         </p>
         <small>
-          Uma tentativa é contada ao solicitar o PDF, mesmo que você cancele a janela de impressão.
+          A cota é consumida após preparar o PDF e autorizar o download. O navegador não confirma se o arquivo foi salvo.
         </small>
       </div>
       <div className="cf-pdf-quota__side">
         {premium ? <span className="cf-pdf-quota__tag">ATIVO</span> :
           <a href="/plans">{exhausted ? "Liberar mais PDFs" : "Conhecer Premium"}</a>}
       </div>
-      {printing && <p className="cf-pdf-quota__message" role="status">Preparando impressão…</p>}
+      {printing && <p className="cf-pdf-quota__message" role="status">Preparando PDF…</p>}
       {(notice || error) && (
         <p className="cf-pdf-quota__message cf-pdf-quota__message--alert" role="alert">
           {notice || error}

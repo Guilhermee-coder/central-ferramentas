@@ -13,8 +13,8 @@ export const CATEGORIES = Object.freeze([
 export const GUIDES = Object.freeze({
   'pdf-error': {title:'Resolver um problema de PDF', steps:[
     {title:'Verifique o acesso', text:'Confirme que está conectado à conta correta e que a ferramenta indica disponibilidade de exportação. Se a cota estiver esgotada, não tente exportar novamente.', options:[['ok','Tenho acesso à exportação'],['quota','Minha cota acabou'],['login-error','Não consigo entrar']]},
-    {title:'Confira a janela de impressão', text:'Se já solicitou a exportação, veja se apareceu a janela de impressão. Caso apareça, selecione Salvar como PDF e confira a prévia e o tamanho do papel. Evite solicitar novas exportações repetidamente.', options:[['ok','A janela abriu'],['browser','A janela não abriu'],['preview','O documento está cortado ou vazio']]},
-    {title:'Salve o arquivo', text:'Na janela de impressão, escolha Salvar como PDF e confirme o destino. Verifique se o arquivo foi criado na pasta selecionada.', options:[['done','Consegui salvar'],['human','Ainda não consegui']]},
+    {title:'Confira os downloads', text:'Se já solicitou a exportação, confira os downloads do navegador e a mensagem da ferramenta. Evite solicitar novas exportações repetidamente.', options:[['ok','O download apareceu'],['browser','O download não apareceu'],['preview','O documento está cortado ou vazio']]},
+    {title:'Salve o arquivo', text:'Confira o arquivo na pasta de downloads ou no destino selecionado pelo navegador.', options:[['done','Consegui salvar'],['human','Ainda não consegui']]},
   ]},
   'login-error': {title:'Recuperar acesso à conta',steps:[
     {title:'Identifique o método de acesso',text:'Qual método você utiliza normalmente para entrar na Central de Ferramentas?',options:[['google','Continuar com Google'],['password','E-mail e senha'],['signup','Ainda não tenho conta']]},
@@ -35,7 +35,7 @@ export const GUIDES = Object.freeze({
 });
 
 const BRANCHES = {
-  browser:{text:'Confirme se o navegador permite abrir a janela de impressão e se está atualizado. Se o problema persistir, fale com o suporte sem repetir várias solicitações de PDF.',actions:['support'],suggestions:['mobile','human']},
+  browser:{text:'Confirme se o navegador permite downloads e se está atualizado. Se o problema persistir, fale com o suporte sem repetir várias solicitações de PDF.',actions:['support'],suggestions:['mobile','human']},
   preview:{text:'Confira a prévia, a escala, as margens e o formato do papel. Se o conteúdo continuar ausente, informe ao suporte qual ferramenta está usando e o navegador. Não envie documentos de clientes.',actions:['support'],suggestions:['human']},
   google:{text:'Use Continuar com Google e selecione a mesma conta utilizada no cadastro. Caso o navegador solicite autorização, confira se está no site oficial. Volte ao teste de acesso depois.',actions:['home'],suggestions:[]},
 };

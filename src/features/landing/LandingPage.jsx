@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import "./landing.css";
 
 const tools = [
-  { title: "Orçamentos", desc: "Crie propostas com serviços, valores e condições. Organize os itens e prepare o documento para impressão em PDF.", icon: "file", tag: "Documentos" },
+  { title: "Orçamentos", desc: "Crie propostas com serviços, valores e condições. Organize os itens e baixe o documento em PDF.", icon: "file", tag: "Documentos" },
   { title: "Planilha de custos", desc: "Registre despesas, quantidades e preços em uma tabela prática, com exportação CSV.", icon: "table", tag: "Organização" },
   { title: "Porcentagens", desc: "Calcule descontos, acréscimos e percentuais sem complicação.", icon: "percent", tag: "Cálculos" },
   { title: "Imagens para PDF", desc: "Reúna fotos e imagens em um único documento pronto para impressão.", icon: "image", tag: "Documentos" },

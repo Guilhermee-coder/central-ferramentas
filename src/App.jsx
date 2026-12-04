@@ -11,10 +11,12 @@ import BrandStudio from "./features/budgets/branding/BrandStudio";
 import { BRAND_PALETTES, normalizeBrandProfile, usePremiumBranding } from "./features/budgets/branding/usePremiumBranding";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
+import "./features/exports/print-guard.css";
+import { exportPreparedPdf } from "./features/exports/exportFlow.mjs";
 /*
  * Central de Ferramentas V3 — autenticação integrada via AuthPanel.
  * Orçamentos e planilhas permanecem salvos localmente.
- * Exportação PDF continua pela impressão do navegador.
+ * Exportação PDF por arquivo gerado localmente.
  */
 
 
@@ -33,7 +35,7 @@ const CATALOGO = [
         title: "Orçamentos",
         description: "Propostas bem apresentadas, com itens, valores e condições.",
         icon: "file",
-        detail: "Impressão em PDF",
+        detail: "Download em PDF",
     },
     {
         id: "planilhas",
@@ -60,7 +62,7 @@ const CATALOGO = [
         title: "Imagens para PDF",
         description: "Reúna fotos e imagens em um único documento.",
         icon: "image",
-        detail: "Impressão em PDF",
+        detail: "Download em PDF",
     },
 ];
 const iconPaths = {
@@ -591,7 +593,7 @@ function Home({ open, setQuery, query, filter, setFilter, inputRef }) {
    GERADOR DE ORÇAMENTOS
 
 ========================================= */
-function QuoteTool({ quote, setQuote, total, subtotal, discount, print, brand, quotaPanel }) {
+function QuoteTool({ quote, setQuote, total, subtotal, discount, print, brand, quotaPanel, exportDisabled }) {
     const set = (key, value) => setQuote((old) => ({
         ...old,
         [key]: value,
@@ -622,7 +624,7 @@ function QuoteTool({ quote, setQuote, total, subtotal, discount, print, brand, q
     }));
     return (<>
 
-      <PageHeading eyebrow="DOCUMENTOS / 01" title="Um orçamento que representa seu trabalho." description="Preencha os dados, confira a composição e exporte uma proposta limpa e pronta para apresentar." actions={<Button icon="print" onClick={print}>
+      <PageHeading eyebrow="DOCUMENTOS / 01" title="Um orçamento que representa seu trabalho." description="Preencha os dados, confira a composição e exporte uma proposta limpa e pronta para apresentar." actions={<Button icon="download" disabled={exportDisabled} onClick={print}>
 
             Exportar em PDF
 
@@ -752,7 +754,7 @@ function QuoteTool({ quote, setQuote, total, subtotal, discount, print, brand, q
 
             </div>
 
-            <Button icon="print" onClick={print}>
+            <Button icon="download" disabled={exportDisabled} onClick={print}>
 
               Salvar como PDF
 
@@ -760,11 +762,7 @@ function QuoteTool({ quote, setQuote, total, subtotal, discount, print, brand, q
 
             <p className="micro-note">
 
-              Use a opção “Salvar como PDF” na janela
-
-              de impressão. O documento é criado no
-
-              seu próprio navegador.
+              O arquivo PDF é preparado no navegador e enviado para download após a autorização da cota.
 
             </p>
 
@@ -772,7 +770,7 @@ function QuoteTool({ quote, setQuote, total, subtotal, discount, print, brand, q
 
         </section>
 
-        <section className="preview-panel" aria-label="Prévia de impressão">
+        <section className="preview-panel" aria-label="Prévia do documento">
 
           <div className="preview-heading">
 
@@ -1102,7 +1100,7 @@ function CalculatorTool() {
    IMAGENS PARA PDF
 
 ========================================= */
-function ImageTool({ images, setImages, print, quotaPanel }) {
+function ImageTool({ images, setImages, print, quotaPanel, exportDisabled }) {
     const input = useRef(null);
     const addFiles = (event) => {
         const files = [
@@ -1142,7 +1140,7 @@ function ImageTool({ images, setImages, print, quotaPanel }) {
     });
     return (<>
 
-      <PageHeading eyebrow="DOCUMENTOS / 04" title="Suas imagens, em um só PDF." description="Selecione imagens, ajuste a ordem das páginas e gere um documento pelo navegador. Nenhuma imagem é enviada para um servidor." actions={<Button icon="print" disabled={!images.length} onClick={print}>
+      <PageHeading eyebrow="DOCUMENTOS / 04" title="Suas imagens, em um só PDF." description="Selecione imagens, ajuste a ordem das páginas e gere um documento pelo navegador. Nenhuma imagem é enviada para um servidor." actions={<Button icon="download" disabled={exportDisabled || !images.length} onClick={print}>
 
             Gerar PDF
 
@@ -1250,9 +1248,7 @@ function ImageTool({ images, setImages, print, quotaPanel }) {
 
       <p className="micro-note below-note">
 
-        O navegador exibirá a janela de impressão.
-
-        Escolha “Salvar como PDF” e o formato A4.
+        O documento A4 será enviado diretamente para download.
 
         As imagens selecionadas não ficam salvas
 
@@ -1273,7 +1269,6 @@ export default function App() {
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [search, setSearch] = useState("");
     const [filter, setFilter] = useState("Todos");
-    const [printMode, setPrintMode] = useState("quote");
     const [quote, setQuote] = useState(() => readSaved("central-quote-v3", initialQuote));
     const branding = usePremiumBranding();
     const quota = usePdfQuota(branding.access.userId);
@@ -1383,49 +1378,43 @@ export default function App() {
         setQuote(restoredQuote);
         navigate("orcamentos");
     };
-    // Cada clique nos botões PDF é validado no Supabase antes de imprimir.
-    // A cota é por CONTA e conta tentativas (não PDFs efetivamente salvos).
-    // Impressão manual pelo navegador não pode ser bloqueada com segurança.
-    const printWithQuota = async (kind, prepare) => {
+    const exportDisabled = pdfPrinting || quota.loading || branding.access.loading || !branding.access.userId || (quota.usage && !quota.usage.premium && quota.usage.remaining <= 0);
+    const printWithQuota = async (kind) => {
         if (pdfPrintLock.current) return;
         pdfPrintLock.current = true;
         setPdfPrinting(true);
         setPdfNotice("");
         try {
-            if (!branding.access.userId) {
-                setPdfNotice("Entre na sua conta para usar as 10 tentativas mensais de PDF.");
+            const userId = branding.access.userId;
+            if (!userId) throw new Error("Entre na sua conta para exportar PDFs.");
+            const usage = await quota.refresh();
+            if (!usage || (!usage.premium && usage.remaining <= 0)) {
+                setPdfNotice("Sua cota gratuita acabou ou não pôde ser consultada.");
                 return;
             }
-            if (prepare) await prepare();
-            const result = await quota.consume(kind);
-            if (!result.allowed) {
-                setPdfNotice("Você usou as 10 tentativas gratuitas deste mês. Conheça o Premium para continuar exportando pela plataforma.");
-                return;
-            }
-            setPrintMode(kind === "quote" ? "quote" : "images");
-            // O React precisa montar a área imprimível antes de abrir o diálogo.
-            await new Promise((resolve) => setTimeout(resolve, 100));
-            window.print();
+            const { prepareQuotePdf, prepareImagesPdf, downloadPdf } = await import("./features/exports/directPdf.mjs");
+            const ok = await exportPreparedPdf({
+                prepare: () => kind === "quote"
+                    ? prepareQuotePdf({quote, subtotal, total, discount, brand: usage.premium && branding.access.userId === userId && branding.printProfile ? normalizeBrandProfile(branding.printProfile) : null})
+                    : prepareImagesPdf(images),
+                authorize: async () => {
+                    const { data, error } = await supabase.auth.getSession();
+                    if (error || data.session?.user?.id !== userId) throw new Error("Sua sessão mudou. Entre novamente.");
+                    return quota.consume(kind);
+                },
+                deliver: blob => downloadPdf(blob, kind === "quote" ? "orcamento.pdf" : "imagens.pdf"),
+            });
+            setPdfNotice(ok ? "PDF preparado e enviado para download. Confira os downloads do navegador." : "Você atingiu o limite de PDFs deste mês.");
         } catch (error) {
-            console.error("[pdf-quota] Falha ao iniciar impressão:", error);
-            setPdfNotice(error instanceof Error ? error.message : "Não foi possível iniciar a exportação.");
+            console.error("[pdf-quota] Falha na exportação:", error);
+            setPdfNotice(error instanceof Error ? error.message : "Não foi possível exportar o PDF.");
         } finally {
             pdfPrintLock.current = false;
             setPdfPrinting(false);
         }
     };
     const printQuote = () => printWithQuota("quote");
-    const printImages = () => {
-        if (!images.length) return;
-        return printWithQuota("images", () => Promise.all(
-            images.map((item) => new Promise((resolve) => {
-                const image = new Image();
-                image.onload = resolve;
-                image.onerror = resolve;
-                image.src = item.url;
-            }))
-        ));
-    };
+    const printImages = () => { if (images.length) return printWithQuota("images"); };
     const quotaPanel = (
         <PdfQuotaBanner
             signedIn={Boolean(branding.access.userId)}
@@ -1563,7 +1552,7 @@ export default function App() {
 
             {page === "orcamentos" && (<>
               <QuoteTool quote={quote} setQuote={setQuote} total={total} subtotal={subtotal}
-                discount={discount} print={printQuote} brand={branding.printProfile} quotaPanel={quotaPanel}/>
+                discount={discount} print={printQuote} brand={branding.printProfile} quotaPanel={quotaPanel} exportDisabled={exportDisabled}/>
               <ProductServiceLibrary
                 access={branding.access}
                 onAddToBudget={(item) => {
@@ -1591,7 +1580,7 @@ export default function App() {
 
             {page === "calculadora" && (<CalculatorTool />)}
 
-            {page === "imagens" && (<ImageTool images={images} setImages={setImages} print={printImages} quotaPanel={quotaPanel}/>)}
+            {page === "imagens" && (<ImageTool images={images} setImages={setImages} print={printImages} quotaPanel={quotaPanel} exportDisabled={exportDisabled}/>)}
             {page === "parceiros" && (<AffiliatePanel />)}
 
           </main>
@@ -1609,16 +1598,6 @@ export default function App() {
           </footer>
 
         </div>
-
-      </div>
-
-      <div className="print-root" aria-hidden="true">
-
-        {printMode === "quote" ? (<QuoteDocument quote={quote} subtotal={subtotal} total={total} discount={discount} brand={branding.printProfile}/>) : (images.map((item, index) => (<section className="print-image-page" key={item.id}>
-
-              <img src={item.url} alt={`Página ${index + 1}`}/>
-
-            </section>)))}
 
       </div>
 

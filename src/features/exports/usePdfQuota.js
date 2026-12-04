@@ -1,7 +1,7 @@
 
 /**
  * CENTRAL DE FERRAMENTAS — Missão 36
- * Consulta e consumo de tentativas de exportação PDF no PostgreSQL.
+ * Consulta e consumo de exportações PDF no PostgreSQL.
  * Não confie em contadores locais para definir acesso: todas as decisões
  * acontecem nas RPCs do Supabase vinculadas ao usuário autenticado.
  */
@@ -78,7 +78,7 @@ export function usePdfQuota(userId) {
 
   const consume = useCallback(async (kind) => {
     if (!userId) {
-      throw new Error("Entre na sua conta para gerar PDFs. O plano grátis inclui 10 tentativas por mês.");
+      throw new Error("Entre na sua conta para gerar PDFs. O plano grátis inclui 10 exportações por mês.");
     }
     if (kind !== "quote" && kind !== "images") {
       throw new Error("Tipo de PDF inválido.");

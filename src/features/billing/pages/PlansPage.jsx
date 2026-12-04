@@ -19,11 +19,11 @@ import { EMPTY_PREMIUM_ACCESS, getPremiumAccess } from "../data/premiumAccessRep
 
 const PREMIUM_PRICE = "R$ 14,90";
 const FREE_FEATURES = [
-  "Orçamentos com exportação via impressão/PDF",
+  "Orçamentos com download em PDF",
   "Planilha de custos com exportação CSV",
   "Calculadora de porcentagens",
   "Imagens reunidas em documento PDF",
-  "10 tentativas de PDF por mês, compartilhadas entre as ferramentas",
+  "10 exportações de PDF por mês, compartilhadas entre as ferramentas",
 ];
 
 const PREMIUM_ROADMAP = [
@@ -39,7 +39,7 @@ const COMPARISON = [
   { label: "Gerador de orçamentos", free: "Disponível", premium: "Disponível" },
   { label: "Planilha CSV e calculadora", free: "Disponível", premium: "Disponível" },
   { label: "Imagens para PDF", free: "Disponível", premium: "Disponível" },
-  { label: "Tentativas de PDF por mês", free: "10 por conta", premium: "Sem cota mensal" },
+  { label: "Exportações de PDF por mês", free: "10 por conta", premium: "Sem cota mensal" },
   { label: "Salvar no navegador", free: "Disponível", premium: "Disponível" },
   { label: "Salvar e sincronizar na nuvem", free: "—", premium: "Em validação" },
   { label: "Logotipo e cores nos documentos", free: "—", premium: "Em validação" },
@@ -50,7 +50,7 @@ const COMPARISON = [
 const FAQ = [
   {
     question: "Posso usar as ferramentas sem pagar?",
-    answer: "Sim. As quatro ferramentas atuais continuam gratuitas. As exportações PDF pela plataforma exigem login e têm cota compartilhada de 10 tentativas mensais no plano gratuito. A geração de PDF utiliza o recurso de impressão do navegador, e a planilha exporta CSV.",
+    answer: "Sim. As quatro ferramentas atuais continuam gratuitas. As exportações PDF pela plataforma exigem login e têm cota compartilhada de 10 exportações mensais no plano gratuito. O PDF é preparado localmente e enviado para download, e a planilha exporta CSV.",
   },
   {
     question: "O Premium já está disponível para contratar?",
