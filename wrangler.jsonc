@@ -1,7 +1,8 @@
 {
-  "name": "central-ferramentas-v3",
+  "name": "central-ferramentas",
   "compatibility_date": "2026-11-27",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
   }
 }
