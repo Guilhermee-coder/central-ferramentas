@@ -1,4 +1,12 @@
 
+/* ============================================================
+   CENTRAL DE FERRAMENTAS
+   V4 — PROFESSIONAL REFINEMENT
+
+   Refinamento da identidade visual original.
+   Sem alterações de lógica, autenticação ou impressão.
+   ============================================================ */
+
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: #17263b;
@@ -7,6 +15,33 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+
+  --cf-navy: #0d1d30;
+  --cf-navy-light: #173957;
+  --cf-blue: #244a73;
+  --cf-ink: #17263b;
+  --cf-muted: #586b80;
+
+  --cf-white: #ffffff;
+  --cf-canvas: #f5f7fa;
+  --cf-soft: #edf2f7;
+  --cf-border: #dce3eb;
+
+  --cf-radius-sm: 6px;
+  --cf-radius-md: 10px;
+  --cf-radius-lg: 14px;
+
+  --cf-shadow:
+    0 2px 5px rgba(13, 29, 48, 0.035);
+
+  --cf-shadow-hover:
+    0 5px 15px rgba(13, 29, 48, 0.075);
+
+  --cf-shadow-dialog:
+    0 24px 64px rgba(13, 29, 48, 0.18);
+
+  --cf-motion: 180ms;
+  --cf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 * {
@@ -24,10 +59,1064 @@ body {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font-family: inherit;
 }
 
 button {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ============================================================
+   REFINAMENTO EXCLUSIVO PARA TELAS
+
+   As regras abaixo não são aplicadas aos documentos impressos.
+   ============================================================ */
+
+@media screen {
+
+  body {
+    background: var(--cf-canvas);
+  }
+
+  ::selection {
+    background: #dce9f7;
+    color: var(--cf-navy);
+  }
+
+  #root :is(
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    summary
+  ):focus-visible {
+    outline: 2px solid #4675ac;
+    outline-offset: 3px;
+  }
+
+  /* ==========================================================
+     01 — ESTRUTURA PRINCIPAL
+     ========================================================== */
+
+  #root .app-shell {
+    --canvas: var(--cf-canvas);
+    --ink: var(--cf-ink);
+    --muted: var(--cf-muted);
+    --hairline: var(--cf-border);
+
+    background: var(--cf-canvas);
+  }
+
+  #root .app-shell .app-content {
+    min-width: 0;
+  }
+
+  #root .app-shell .app-topbar {
+    background: var(--cf-white);
+    border-bottom: 1px solid var(--cf-border);
+    min-height: 68px;
+  }
+
+  #root .app-shell .breadcrumb {
+    color: var(--cf-ink);
+    font-size: 13px;
+    font-weight: 550;
+  }
+
+  #root .app-shell .breadcrumb span {
+    color: #77899c;
+  }
+
+  #root .app-shell .topbar-tag {
+    color: #607286;
+    letter-spacing: 0.07em;
+  }
+
+  #root .app-shell .topbar-avatar {
+    background: #eaf0f7;
+    border-color: #dce5ef;
+    color: var(--cf-blue);
+  }
+
+  /* ==========================================================
+     02 — MENU LATERAL
+     ========================================================== */
+
+  #root .app-shell .sidebar {
+    background: var(--cf-navy);
+    border-right: 1px solid #263c53;
+    scrollbar-width: thin;
+    scrollbar-color: #405872 var(--cf-navy);
+  }
+
+  #root .app-shell .brand {
+    gap: 12px;
+  }
+
+  #root .app-shell .brand-symbol {
+    border-color: #71869d;
+    border-radius: 8px;
+    background: #ffffff06;
+  }
+
+  #root .app-shell .brand-name {
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+
+  #root .app-shell .brand-name small {
+    color: #a1b3c7;
+  }
+
+  #root .app-shell .sidebar-group {
+    margin-top: 35px;
+  }
+
+  #root .app-shell .nav-label {
+    color: #a0b2c6;
+    font-size: 10px;
+    letter-spacing: 0.11em;
+  }
+
+  #root .app-shell .sidebar nav {
+    gap: 4px;
+  }
+
+  #root .app-shell .nav-item {
+    min-height: 44px;
+    color: #c0cedd;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 7px;
+
+    transition:
+      background var(--cf-motion) var(--cf-ease),
+      border-color var(--cf-motion) var(--cf-ease),
+      color var(--cf-motion) var(--cf-ease);
+  }
+
+  #root .app-shell .nav-item:hover {
+    background: #1b324c;
+    color: white;
+  }
+
+  #root .app-shell .nav-item--active {
+    background: #244565;
+    border-color: #355675;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  #root .app-shell .nav-indicator {
+    background: #b0d0ee;
+    width: 3px;
+    height: 16px;
+  }
+
+  #root .app-shell .sidebar :is(
+    button,
+    a
+  ):focus-visible {
+    outline: 2px solid #b2d5fa;
+    outline-offset: -2px;
+  }
+
+  #root .app-shell .sidebar-note {
+    background: #13273d;
+    border: 1px solid #2d455f;
+    border-radius: var(--cf-radius-md);
+  }
+
+  #root .app-shell .sidebar-note p {
+    color: #b0c0d1;
+    line-height: 1.65;
+  }
+
+  #root .app-shell .sidebar-version {
+    color: #9aacc0;
+    letter-spacing: 0.08em;
+  }
+
+  /* ==========================================================
+     03 — PÁGINA INICIAL
+     ========================================================== */
+
+  #root .app-shell .home-intro {
+    position: relative;
+
+    background: var(--cf-white);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-lg);
+
+    box-shadow: var(--cf-shadow);
+  }
+
+  #root .app-shell .home-intro::before {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    top: 24px;
+    bottom: 24px;
+    width: 3px;
+
+    background: var(--cf-blue);
+    border-radius: 0 3px 3px 0;
+
+    pointer-events: none;
+  }
+
+  #root .app-shell .intro-copy h1 {
+    color: var(--cf-navy);
+    font-weight: 720;
+    letter-spacing: -0.045em;
+    line-height: 1.14;
+  }
+
+  #root .app-shell .intro-copy h1 em {
+    color: var(--cf-blue);
+    font-style: normal;
+  }
+
+  #root .app-shell .intro-copy > p:not(.eyebrow) {
+    color: var(--cf-muted);
+    line-height: 1.75;
+  }
+
+  #root .app-shell .eyebrow {
+    color: #536d86;
+    letter-spacing: 0.12em;
+  }
+
+  #root .app-shell .intro-aside {
+    border-left-color: var(--cf-border);
+  }
+
+  #root .app-shell .aside-line {
+    border-bottom-color: var(--cf-border);
+  }
+
+  #root .app-shell .aside-line p {
+    font-weight: 600;
+    color: var(--cf-ink);
+  }
+
+  #root .app-shell .intro-link {
+    border-radius: var(--cf-radius-sm);
+    background: var(--cf-navy-light);
+    border-color: var(--cf-navy-light);
+
+    transition:
+      background var(--cf-motion),
+      box-shadow var(--cf-motion),
+      transform var(--cf-motion);
+  }
+
+  #root .app-shell .intro-link:hover {
+    background: var(--cf-blue);
+    border-color: var(--cf-blue);
+    box-shadow: var(--cf-shadow-hover);
+  }
+
+  #root .app-shell .intro-link:active {
+    transform: translateY(1px);
+  }
+
+  /* ==========================================================
+     04 — BIBLIOTECA DE FERRAMENTAS
+     ========================================================== */
+
+  #root .app-shell .section-head h2,
+  #root .app-shell .page-heading h1 {
+    color: var(--cf-ink);
+    letter-spacing: -0.035em;
+  }
+
+  #root .app-shell .section-head > span {
+    color: var(--cf-muted);
+  }
+
+  #root .app-shell .catalog-toolbar {
+    border-bottom-color: var(--cf-border);
+  }
+
+  #root .app-shell .tabs button {
+    color: var(--cf-muted);
+    font-weight: 550;
+    transition:
+      color var(--cf-motion),
+      border-color var(--cf-motion);
+  }
+
+  #root .app-shell .tabs button:hover,
+  #root .app-shell .tabs button.active {
+    color: var(--cf-navy-light);
+  }
+
+  #root .app-shell .tabs button.active {
+    border-bottom-color: var(--cf-blue);
+    font-weight: 650;
+  }
+
+  #root .app-shell .search-box {
+    border-color: #d5dfe9;
+    border-radius: var(--cf-radius-sm);
+    background: var(--cf-white);
+
+    transition:
+      border-color var(--cf-motion),
+      box-shadow var(--cf-motion);
+  }
+
+  #root .app-shell .search-box:focus-within {
+    border-color: #7396bf;
+    box-shadow: 0 0 0 3px #e8eff8;
+  }
+
+  #root .app-shell .search-box input:focus-visible {
+    outline: none;
+  }
+
+  #root .app-shell .tool-list {
+    gap: 12px;
+  }
+
+  #root .app-shell .tool-row {
+    background: var(--cf-white);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-md);
+
+    box-shadow: var(--cf-shadow);
+
+    transition:
+      background var(--cf-motion) var(--cf-ease),
+      border-color var(--cf-motion) var(--cf-ease),
+      box-shadow var(--cf-motion) var(--cf-ease);
+  }
+
+  #root .app-shell .tool-row:hover {
+    background: #fcfdff;
+    border-color: #a3b8ce;
+    box-shadow: var(--cf-shadow-hover);
+  }
+
+  #root .app-shell .tool-glyph {
+    background: #edf3fa;
+    color: var(--cf-blue);
+    border: 1px solid #e0e8f1;
+    border-radius: 9px;
+  }
+
+  #root .app-shell .tool-text strong {
+    font-weight: 650;
+    color: var(--cf-ink);
+    letter-spacing: -0.018em;
+  }
+
+  #root .app-shell .tool-text small {
+    color: var(--cf-muted);
+    line-height: 1.55;
+  }
+
+  #root .app-shell .tool-type {
+    color: #526c86;
+  }
+
+  #root .app-shell .tool-action {
+    transition: transform var(--cf-motion) var(--cf-ease);
+  }
+
+  #root .app-shell .tool-row:hover .tool-action {
+    transform: translateX(3px);
+  }
+
+  /* ==========================================================
+     05 — CABEÇALHOS E AÇÕES
+     ========================================================== */
+
+  #root .app-shell .page-description {
+    color: var(--cf-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  #root .app-shell .button {
+    border-radius: var(--cf-radius-sm);
+    min-height: 44px;
+    font-size: 13px;
+    font-weight: 650;
+
+    transition:
+      color var(--cf-motion),
+      background var(--cf-motion),
+      border-color var(--cf-motion),
+      box-shadow var(--cf-motion);
+  }
+
+  #root .app-shell .button:hover:not(:disabled) {
+    transform: none;
+  }
+
+  #root .app-shell .button--primary {
+    background: var(--cf-navy-light);
+    border-color: var(--cf-navy-light);
+    color: white;
+  }
+
+  #root .app-shell .button--primary:hover:not(:disabled) {
+    background: var(--cf-blue);
+    border-color: var(--cf-blue);
+    box-shadow: var(--cf-shadow-hover);
+  }
+
+  #root .app-shell .button--outline {
+    background: var(--cf-white);
+    border-color: #ccd8e5;
+    color: var(--cf-blue);
+  }
+
+  #root .app-shell .button--outline:hover:not(:disabled) {
+    background: #edf3f9;
+    border-color: #afc1d4;
+  }
+
+  /* ==========================================================
+     06 — EDITOR DE ORÇAMENTOS
+     ========================================================== */
+
+  #root .app-shell :is(
+    .editor,
+    .preview-panel,
+    .sheet-main,
+    .image-side,
+    .calc-shell
+  ) {
+    border-color: var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    box-shadow: var(--cf-shadow);
+  }
+
+  #root .app-shell :is(
+    .editor-head,
+    .preview-heading
+  ) {
+    border-bottom-color: var(--cf-border);
+  }
+
+  #root .app-shell :is(
+    .editor-head h2,
+    .preview-heading h2
+  ) {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+
+  #root .app-shell .field > span {
+    color: #40566d;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  #root .app-shell .field :is(input, textarea) {
+    color: var(--cf-ink);
+    font-size: 14px;
+    border-color: #d6e0e9;
+    border-radius: var(--cf-radius-sm);
+
+    transition:
+      border-color var(--cf-motion),
+      box-shadow var(--cf-motion);
+  }
+
+  #root .app-shell .field :is(input, textarea)::placeholder {
+    color: #738498;
+  }
+
+  #root .app-shell .field :is(input, textarea):focus {
+    outline: none;
+    border-color: #7396bf;
+    box-shadow: 0 0 0 3px #e8eff8;
+  }
+
+  #root .app-shell .line-edit {
+    background: #fafbfd;
+    border-color: var(--cf-border);
+    border-radius: var(--cf-radius-sm);
+  }
+
+  #root .app-shell .editor-total strong {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  #root .app-shell .micro-note,
+  #root .app-shell .field small {
+    color: var(--cf-muted);
+  }
+
+  #root .app-shell .preview-stage {
+    background: #e8edf3;
+  }
+
+  /* ==========================================================
+     07 — CALCULADORA E PLANILHAS
+     ========================================================== */
+
+  #root .app-shell .calc-result {
+    background: var(--cf-navy-light);
+  }
+
+  #root .app-shell .calc-result > strong {
+    font-family: inherit;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.045em;
+  }
+
+  #root .app-shell .calc-modes button {
+    border-radius: var(--cf-radius-sm);
+    font-size: 12px;
+  }
+
+  #root .app-shell .calc-modes button.selected {
+    background: var(--cf-navy-light);
+    border-color: var(--cf-navy-light);
+  }
+
+  #root .app-shell .sheet-table thead {
+    background: #f1f4f8;
+  }
+
+  #root .app-shell .sheet-table th {
+    color: #51677e;
+    font-size: 11px;
+  }
+
+  #root .app-shell .sheet-money,
+  #root .app-shell .sheet-bottom strong {
+    font-variant-numeric: tabular-nums;
+  }
+
+  #root .app-shell .sheet-aside {
+    border-radius: var(--cf-radius-md);
+    border-color: var(--cf-border);
+  }
+
+  #root .app-shell .sheet-aside h3,
+  #root .app-shell .upload-area h2 {
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  /* ==========================================================
+     08 — IMAGENS PARA PDF
+     ========================================================== */
+
+  #root .app-shell .upload-area {
+    border-color: #a9bed2;
+    border-radius: var(--cf-radius-md);
+    box-shadow: var(--cf-shadow);
+  }
+
+  #root .app-shell .upload-glyph {
+    background: var(--cf-soft);
+    border-color: #dce5ef;
+    color: var(--cf-blue);
+  }
+
+  #root .app-shell .upload-area p,
+  #root .app-shell .image-empty {
+    color: var(--cf-muted);
+  }
+
+  /* ==========================================================
+     09 — RECURSOS PREMIUM DOS ORÇAMENTOS
+     ========================================================== */
+
+  #root .app-shell :is(
+    .cf-cloud,
+    .cf-catalog,
+    .cf-brand-studio,
+    .cf-pdf-quota
+  ) {
+    border-color: var(--cf-border);
+    border-radius: var(--cf-radius-md);
+  }
+
+  #root .app-shell :is(
+    .cf-cloud__primary,
+    .cf-catalog__primary,
+    .cf-brand-studio__save
+  ) {
+    border-radius: var(--cf-radius-sm);
+    transition:
+      background var(--cf-motion),
+      border-color var(--cf-motion);
+  }
+
+  #root .app-shell :is(
+    .cf-cloud__item,
+    .cf-catalog__item
+  ) {
+    border-radius: var(--cf-radius-sm);
+  }
+
+  /* ==========================================================
+     10 — AUTENTICAÇÃO
+     ========================================================== */
+
+  #root .auth-overlay {
+    background: rgba(13, 29, 48, 0.55);
+  }
+
+  #root .auth-dialog {
+    border-radius: var(--cf-radius-lg);
+    border-color: var(--cf-border);
+    box-shadow: var(--cf-shadow-dialog);
+  }
+
+  #root .auth-dialog h2 {
+    font-family: inherit;
+    font-weight: 650;
+    font-size: 29px;
+    letter-spacing: -0.04em;
+  }
+
+  #root .auth-dialog-body > p {
+    color: var(--cf-muted);
+    font-size: 14px;
+  }
+
+  #root .auth-dialog form input {
+    border-radius: var(--cf-radius-sm);
+    font-size: 14px;
+  }
+
+  #root .auth-dialog form input:focus {
+    outline: none;
+    border-color: #7396bf;
+    box-shadow: 0 0 0 3px #e8eff8;
+  }
+
+  #root .auth-dialog :is(
+    .auth-submit,
+    .auth-google
+  ) {
+    border-radius: var(--cf-radius-sm);
+    min-height: 46px;
+    font-size: 13px;
+    transition: background var(--cf-motion);
+  }
+
+  #root .auth-dialog .auth-submit {
+    background: var(--cf-navy-light);
+  }
+
+  #root .auth-dialog .auth-submit:hover:not(:disabled) {
+    background: var(--cf-blue);
+  }
+
+  #root .auth-dialog .auth-close {
+    border-radius: var(--cf-radius-sm);
+  }
+
+  #root .auth-dialog .auth-close:hover {
+    background: var(--cf-soft);
+  }
+
+  /* ==========================================================
+     11 — PÁGINA DE PLANOS
+     ========================================================== */
+
+  #root .cfp-page {
+    --cfp-navy: #17314b;
+    --cfp-navy-deep: #0d1d30;
+    --cfp-blue: #244a73;
+    --cfp-paper: #f5f7fa;
+    --cfp-line: #dce3eb;
+    --cfp-muted: #586b80;
+    --cfp-radius: 12px;
+  }
+
+  #root .cfp-page .cfp-hero {
+    background: #142c46;
+    border-radius: var(--cf-radius-lg);
+  }
+
+  #root .cfp-page .cfp-hero h1 {
+    letter-spacing: -0.04em;
+    font-weight: 700;
+  }
+
+  #root .cfp-page .cfp-card {
+    border-radius: var(--cf-radius-md);
+    box-shadow: var(--cf-shadow);
+  }
+
+  #root .cfp-page .cfp-card--featured {
+    border-color: #8fa9c5;
+  }
+
+  #root .cfp-page .cfp-card__price {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+  }
+
+  #root .cfp-page .cfp-button {
+    border-radius: var(--cf-radius-sm);
+    transition:
+      background var(--cf-motion),
+      border-color var(--cf-motion);
+  }
+
+  /* ==========================================================
+     12 — PROGRAMA DE PARCEIROS
+     ========================================================== */
+
+  #root .affiliate {
+    --affiliate-radius: 10px;
+    --affiliate-border: #dce3eb;
+    --affiliate-muted: #586b80;
+    --affiliate-accent: #244a73;
+  }
+
+  #root .affiliate .affiliate__hero {
+    background: #142e49;
+    border-radius: var(--cf-radius-lg);
+  }
+
+  #root .affiliate .affiliate__hero h1 {
+    font-family: inherit;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  #root .affiliate :is(
+    .affiliate__metric,
+    .affiliate__panel
+  ) {
+    box-shadow: var(--cf-shadow);
+  }
+
+  #root .affiliate .affiliate__metric-value {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+  }
+
+  #root .affiliate .affiliate__metric-label {
+    color: var(--cf-muted);
+  }
+
+  #root .affiliate .affiliate__button {
+    border-radius: var(--cf-radius-sm);
+  }
+
+  /* ==========================================================
+     13 — PAINEL ADMINISTRATIVO
+     ========================================================== */
+
+  #root .founder-admin .founder-header {
+    background: var(--cf-navy);
+    border-radius: var(--cf-radius-lg);
+  }
+
+  #root .founder-admin .founder-heading h1 {
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  #root .founder-admin .founder-stat {
+    border-color: var(--cf-border);
+    border-radius: var(--cf-radius-md);
+    box-shadow: var(--cf-shadow);
+  }
+
+  #root .founder-admin .founder-stat strong {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.025em;
+  }
+
+  #root .founder-admin .admin-tabs {
+    border-color: var(--cf-border);
+    border-radius: var(--cf-radius-md);
+  }
+
+  #root .founder-admin .admin-tabs button {
+    font-size: 13px;
+    border-radius: var(--cf-radius-sm);
+  }
+
+  #root .founder-admin .admin-tabs button[aria-current="page"] {
+    background: var(--cf-navy-light);
+    border-color: var(--cf-navy-light);
+  }
+
+  /* ==========================================================
+     14 — ASSISTENTE VIRTUAL
+     ========================================================== */
+
+  #root .cf-help {
+    --help-navy: #142b43;
+    --help-blue: #244a73;
+    --help-border: #dce3eb;
+    --help-muted: #586b80;
+
+    font-family: inherit;
+  }
+
+  #root .cf-help .cf-help-launcher {
+    background: var(--cf-navy-light);
+    border-color: #355675;
+    box-shadow: 0 5px 18px #0d1d3029;
+
+    transition:
+      background var(--cf-motion),
+      box-shadow var(--cf-motion);
+  }
+
+  #root .cf-help .cf-help-launcher:hover {
+    background: var(--cf-blue);
+    box-shadow: 0 7px 22px #0d1d3033;
+  }
+
+  #root .cf-help .cf-help-panel {
+    border-radius: 16px;
+    border-color: var(--cf-border);
+    box-shadow: var(--cf-shadow-dialog);
+  }
+
+  #root .cf-help .cf-help-header {
+    background: var(--cf-navy);
+  }
+
+  #root .cf-help .cf-help-log {
+    background: #f7f9fb;
+  }
+
+  #root .cf-help .cf-help-bubble {
+    border-radius: 10px;
+    line-height: 1.65;
+  }
+
+  #root .cf-help .cf-help-message--user .cf-help-bubble {
+    background: #173957;
+    border-color: #173957;
+    color: white;
+  }
+
+  #root .cf-help .cf-help-form textarea {
+    background: white;
+    border-color: #ccd9e6;
+    border-radius: 10px;
+  }
+
+  #root .cf-help .cf-help-form textarea:focus {
+    outline: none;
+    border-color: #7396bf;
+    box-shadow: 0 0 0 3px #e8eff8;
+  }
+
+  #root .cf-help .cf-help-send:not(:disabled) {
+    background: var(--cf-navy-light);
+  }
+
+  #root .cf-help .cf-help-send:not(:disabled):hover {
+    background: var(--cf-blue);
+  }
+
+  #root .cf-help :is(
+    .cf-help-categories,
+    .cf-help-articles,
+    .cf-help-contact
+  ) {
+    border-radius: var(--cf-radius-md);
+  }
+
+  /* ==========================================================
+     15 — PÁGINAS LEGAIS
+     ========================================================== */
+
+  #root .cf-legal {
+    background: var(--cf-canvas);
+    color: var(--cf-ink);
+    font-family: inherit;
+  }
+
+  #root .cf-legal .cf-legal-header {
+    background: var(--cf-navy);
+  }
+
+  #root .cf-legal .cf-legal-content {
+    border-radius: var(--cf-radius-md);
+    border-color: var(--cf-border);
+    box-shadow: var(--cf-shadow);
+  }
+
+  #root .cf-legal h1 {
+    letter-spacing: -0.035em;
+    font-weight: 650;
+  }
+
+  #root .cf-legal .cf-legal-nav a[aria-current] {
+    background: #e2eaf4;
+    color: var(--cf-navy);
+  }
+
+  /* ==========================================================
+     16 — RODAPÉ
+     ========================================================== */
+
+  #root .app-shell .app-footer {
+    color: #687b8f;
+    border-top-color: var(--cf-border);
+    font-size: 11px;
+  }
+
+  #root .app-shell .app-footer a {
+    color: #365773;
+    text-underline-offset: 3px;
+  }
+
+  /* ==========================================================
+     17 — ANIMAÇÕES DISCRETAS
+     ========================================================== */
+
+  @keyframes cf-dialog-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.99);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes cf-page-enter {
+    from {
+      opacity: 0.7;
+      transform: translateY(4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  #root .auth-dialog,
+  #root .cf-help .cf-help-panel {
+    animation: cf-dialog-enter 200ms var(--cf-ease) both;
+  }
+
+  #root .app-shell .home-intro,
+  #root .app-shell .page-heading {
+    animation: cf-page-enter 220ms var(--cf-ease) both;
+  }
+}
+
+/* ============================================================
+   18 — RESPONSIVIDADE
+   ============================================================ */
+
+@media screen and (max-width: 720px) {
+
+  #root .app-shell .app-topbar {
+    min-height: 64px;
+  }
+
+  #root .app-shell .home-intro {
+    border-radius: 12px;
+    box-shadow: none;
+  }
+
+  #root .app-shell .home-intro::before {
+    top: 18px;
+    bottom: 18px;
+  }
+
+  #root .app-shell .tool-row {
+    border-radius: 9px;
+  }
+
+  #root .app-shell .field :is(input, textarea) {
+    font-size: 16px;
+  }
+
+  #root .auth-dialog form input {
+    font-size: 16px;
+  }
+
+  #root .app-shell .page-description {
+    font-size: 13px;
+  }
+
+  #root .app-shell .button {
+    min-height: 44px;
+  }
+
+  #root .app-shell .search-box input {
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 520px) {
+
+  #root .cf-help .cf-help-panel {
+    border-radius: 13px;
+  }
+
+  #root .cf-help .cf-help-form textarea {
+    font-size: 16px;
+  }
+
+  #root .cf-help .cf-help-launcher {
+    min-height: 54px;
+  }
+
+  #root .auth-dialog {
+    border-radius: 12px;
+  }
+}
+
+/* ============================================================
+   19 — ACESSIBILIDADE DE MOVIMENTO
+   ============================================================ */
+
+@media screen and (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  #root .app-shell *,
+  #root .auth-dialog *,
+  #root .cf-help *,
+  #root .cfp-page *,
+  #root .founder-admin *,
+  #root .auth-dialog,
+  #root .cf-help .cf-help-panel {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  #root .app-shell .tool-row:hover .tool-action {
+    transform: none;
+  }
+
+  #root .app-shell .intro-link:active {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   FIM — CENTRAL DE FERRAMENTAS V4
+   ============================================================ */
