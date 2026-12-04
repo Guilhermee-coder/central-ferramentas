@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { resolveRoute } from "../src/routes.mjs";
+const route = path => resolveRoute(`https://centralferramentas.online${path}`);
+test("página pública, home e planos",()=>{for(const [path,view] of [["/","landing"],["/home","home"],["/plans","plans"]]) assert.deepEqual(route(path),{path,view});});
+test("links antigos de planos conservam checkout e hash",()=>assert.deepEqual(route("/?pagina=planos&checkout=success&session_id=demo#comparar"),{view:"plans",path:"/plans?checkout=success&session_id=demo#comparar"}));
+test("retorno OAuth preserva código e outros parâmetros",()=>assert.deepEqual(route("/?code=example&ref=demo"),{view:"home",path:"/home?code=example&ref=demo"}));
+test("retorno de autenticação com hash é preservado",()=>assert.deepEqual(route("/#access_token=example&refresh_token=demo"),{view:"home",path:"/home#access_token=example&refresh_token=demo"}));
+test("erro de autenticação é encaminhado à aplicação",()=>assert.equal(route("/?error=access_denied").view,"home"));
+test("indicação permanece na apresentação",()=>assert.deepEqual(route("/?ref=example"),{view:"landing",path:"/?ref=example"}));
+test("páginas legais e administrativas anteriores continuam válidas",()=>{assert.equal(route("/?pagina=privacidade").view,"legal");assert.equal(route("/?pagina=admin-afiliados").view,"admin");});
+test("barra final normalizada e endereço inexistente identificado",()=>{assert.deepEqual(route("/home/"),{view:"home",path:"/home"});assert.equal(route("/xyz").view,"not-found");});

@@ -472,7 +472,7 @@ export default function CloudBudgetManager({
                 </p>
               </div>
 
-              <a href="/?pagina=planos">
+              <a href="/plans">
                 Ver planos
               </a>
             </div>

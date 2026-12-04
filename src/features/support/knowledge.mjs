@@ -1,8 +1,8 @@
 // Public, reviewed support content. No account data or credentials belong here.
 export const SUPPORT_EMAIL = 'suportecentraldeferramentas@gmail.com';
 export const ACTIONS = Object.freeze({
-  home: { label: 'Abrir ferramentas', href: '/' },
-  plans: { label: 'Ver planos e status', href: '/?pagina=planos' },
+  home: { label: 'Abrir ferramentas', href: '/home' },
+  plans: { label: 'Ver planos e status', href: '/plans' },
   support: { label: 'Central de suporte', href: '/?pagina=suporte' },
   privacy: { label: 'Política de privacidade', href: '/?pagina=privacidade' },
   terms: { label: 'Termos de uso', href: '/?pagina=termos' },

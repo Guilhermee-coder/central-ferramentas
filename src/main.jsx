@@ -32,6 +32,7 @@ import RootErrorBoundary from
   "./components/RootErrorBoundary.jsx";
 
 import "./index.css";
+import "./professional.css";
 
 // ============================================================
 // BOOTSTRAP

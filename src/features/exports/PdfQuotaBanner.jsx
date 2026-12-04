@@ -42,7 +42,7 @@ export default function PdfQuotaBanner({
       </div>
       <div className="cf-pdf-quota__side">
         {premium ? <span className="cf-pdf-quota__tag">ATIVO</span> :
-          <a href="/?pagina=planos">{exhausted ? "Liberar mais PDFs" : "Conhecer Premium"}</a>}
+          <a href="/plans">{exhausted ? "Liberar mais PDFs" : "Conhecer Premium"}</a>}
       </div>
       {printing && <p className="cf-pdf-quota__message" role="status">Preparando impressão…</p>}
       {(notice || error) && (

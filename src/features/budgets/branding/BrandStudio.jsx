@@ -155,7 +155,7 @@ export default function BrandStudio({ branding }) {
             </p>
           </div>
 
-          <a href="/?pagina=planos">
+          <a href="/plans">
             Conhecer o Premium
           </a>
 

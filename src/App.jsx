@@ -522,210 +522,69 @@ function QuoteDocument({ quote, total, subtotal, discount, brand = null }) {
    PÁGINA INICIAL
 
 ========================================= */
-function Home({ open, setQuery, query, filter, setFilter, inputRef, }) {
-    const filtered = CATALOGO.filter((item) => (filter === "Todos" ||
-        item.category === filter) &&
-        `${item.title} ${item.description} ${item.category}`
-            .toLowerCase()
-            .includes(query.toLowerCase()));
-    return (<>
-
-      <section className="home-intro">
-
-        <div className="intro-copy">
-
-          <p className="eyebrow">
-
-            <span className="eyebrow-line"/>
-
-            SUA ÁREA DE TRABALHO
-
-          </p>
-
-          <h1>
-
-            As ferramentas certas.
-
-            <br />
-
-            <em>No mesmo lugar.</em>
-
-          </h1>
-
-          <p>
-
-            Do primeiro cálculo ao documento final.
-
-            Um espaço claro para produzir, organizar
-
-            e seguir em frente.
-
-          </p>
-
-          <button className="intro-link" onClick={() => open("orcamentos")}>
-
-            Criar um orçamento
-
-            <Icon name="arrow" size={19}/>
-
-          </button>
-
+function Home({ open, setQuery, query, filter, setFilter, inputRef }) {
+    const filtered = CATALOGO.filter((item) =>
+        (filter === "Todos" || item.category === filter) &&
+        `${item.title} ${item.description} ${item.category}`.toLowerCase().includes(query.toLowerCase())
+    );
+    const shortcuts = [
+        { id: "orcamentos", title: "Criar orçamento", description: "Prepare uma proposta profissional", icon: "file" },
+        { id: "planilhas", title: "Organizar custos", description: "Registre itens e despesas", icon: "table" },
+        { id: "imagens", title: "Converter imagens", description: "Reúna suas imagens em PDF", icon: "image" },
+    ];
+    return (
+        <div className="pro-home">
+            <section className="home-intro pro-welcome" aria-labelledby="welcome-title">
+                <div className="intro-copy">
+                    <p className="eyebrow"><span className="eyebrow-line" /> SEU ESPAÇO DE TRABALHO</p>
+                    <h1 id="welcome-title">As ferramentas certas.<br /><em>No mesmo lugar.</em></h1>
+                    <p>Do primeiro cálculo ao documento final. Organize, produza e entregue seu trabalho em um único lugar.</p>
+                    <button type="button" className="intro-link" onClick={() => open("orcamentos")}>
+                        Criar um orçamento <Icon name="arrow" size={19} />
+                    </button>
+                </div>
+                <div className="pro-quick" aria-label="Ações rápidas">
+                    <div className="pro-quick-title"><span>Acesso rápido</span><span>01 — 03</span></div>
+                    {shortcuts.map((item) => (
+                        <button type="button" className="pro-quick-link" key={item.id} onClick={() => open(item.id)}>
+                            <span className="pro-quick-icon"><Icon name={item.icon} size={19} /></span>
+                            <span className="pro-quick-copy"><strong>{item.title}</strong><small>{item.description}</small></span>
+                            <Icon name="arrow" size={17} />
+                        </button>
+                    ))}
+                </div>
+            </section>
+            <section className="catalog" aria-labelledby="catalog-title">
+                <div className="section-head">
+                    <div><p className="eyebrow">BIBLIOTECA DE FERRAMENTAS</p><h2 id="catalog-title">Escolha o que precisa fazer.</h2></div>
+                    <span aria-live="polite">{filtered.length} de {CATALOGO.length} ferramentas</span>
+                </div>
+                <div className="catalog-toolbar">
+                    <div className="tabs" role="group" aria-label="Filtrar ferramentas">
+                        {["Todos", "Documentos", "Organização", "Cálculos"].map((option) => (
+                            <button type="button" key={option} aria-pressed={filter === option} className={filter === option ? "active" : ""} onClick={() => setFilter(option)}>{option}</button>
+                        ))}
+                    </div>
+                    <label className="search-box">
+                        <Icon name="search" size={17} />
+                        <input ref={inputRef} aria-label="Buscar ferramenta" placeholder="Buscar ferramenta" value={query} onChange={(event) => setQuery(event.target.value)} />
+                        <kbd>/</kbd>
+                    </label>
+                </div>
+                <div className="tool-list">
+                    {filtered.map((item) => (
+                        <button type="button" key={item.id} className="tool-row pro-tool" onClick={() => open(item.id)}>
+                            <span className="pro-tool-head"><span className="tool-glyph"><Icon name={item.icon} size={23} /></span><span className="pro-tool-category">{item.category}</span><span className="tool-number">{item.number}</span></span>
+                            <span className="tool-text"><strong>{item.title}</strong><small>{item.description}</small></span>
+                            <span className="pro-tool-footer"><span className="tool-type">{item.detail}</span><span className="tool-action">Abrir <Icon name="arrow" size={18} /></span></span>
+                        </button>
+                    ))}
+                    {!filtered.length && <div className="empty-state">Nenhuma ferramenta corresponde à pesquisa. Tente outro termo.</div>}
+                </div>
+                <div className="catalog-foot"><span>SEM INSTALAÇÃO</span><span>SEUS RASCUNHOS FICAM NESTE NAVEGADOR</span><span>FEITO PARA DESKTOP E CELULAR</span></div>
+            </section>
         </div>
-
-        <div className="intro-aside">
-
-          <div className="aside-line">
-
-            <span>01 / ORGANIZE</span>
-
-            <p>Dados bem estruturados.</p>
-
-          </div>
-
-          <div className="aside-line">
-
-            <span>02 / PRODUZA</span>
-
-            <p>Ferramentas sem distração.</p>
-
-          </div>
-
-          <div className="aside-line">
-
-            <span>03 / ENTREGUE</span>
-
-            <p>Resultados prontos para usar.</p>
-
-          </div>
-
-          <span className="aside-footnote">
-
-            FEITO PARA O DIA A DIA
-
-          </span>
-
-        </div>
-
-      </section>
-
-      <section className="catalog" aria-labelledby="catalog-title">
-
-        <div className="section-head">
-
-          <div>
-
-            <p className="eyebrow">BIBLIOTECA / 2026</p>
-
-            <h2 id="catalog-title">
-
-              Escolha o que precisa fazer.
-
-            </h2>
-
-          </div>
-
-          <span>
-
-            0{CATALOGO.length} ferramentas
-
-          </span>
-
-        </div>
-
-        <div className="catalog-toolbar">
-
-          <div className="tabs">
-
-            {[
-            "Todos",
-            "Documentos",
-            "Organização",
-            "Cálculos",
-        ].map((option) => (<button key={option} className={filter === option ? "active" : ""} onClick={() => setFilter(option)}>
-
-                {option}
-
-              </button>))}
-
-          </div>
-
-          <label className="search-box">
-
-            <Icon name="search" size={17}/>
-
-            <input ref={inputRef} aria-label="Buscar ferramenta" placeholder="Buscar ferramenta" value={query} onChange={(event) => setQuery(event.target.value)}/>
-
-            <kbd>/</kbd>
-
-          </label>
-
-        </div>
-
-        <div className="tool-list">
-
-          {filtered.map((item) => (<button key={item.id} className="tool-row" onClick={() => open(item.id)}>
-
-              <span className="tool-number">
-
-                {item.number}
-
-              </span>
-
-              <span className="tool-glyph">
-
-                <Icon name={item.icon} size={22}/>
-
-              </span>
-
-              <span className="tool-text">
-
-                <strong>{item.title}</strong>
-
-                <small>{item.description}</small>
-
-              </span>
-
-              <span className="tool-type">
-
-                {item.detail}
-
-              </span>
-
-              <span className="tool-action">
-
-                <Icon name="arrow" size={19}/>
-
-              </span>
-
-            </button>))}
-
-          {filtered.length === 0 && (<div className="empty-state">
-
-              Nenhuma ferramenta corresponde à pesquisa.
-
-              Tente outro termo.
-
-            </div>)}
-
-        </div>
-
-        <div className="catalog-foot">
-
-          <span>SEM INSTALAÇÃO</span>
-
-          <span>
-
-            SEUS RASCUNHOS FICAM NESTE NAVEGADOR
-
-          </span>
-
-          <span>FEITO PARA DESKTOP E CELULAR</span>
-
-        </div>
-
-      </section>
-
-    </>);
+    );
 }
 /* =========================================
 
@@ -1411,6 +1270,7 @@ function ImageTool({ images, setImages, print, quotaPanel }) {
 export default function App() {
     const [page, setPage] = useState("inicio");
     const [drawer, setDrawer] = useState(false);
+    const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [search, setSearch] = useState("");
     const [filter, setFilter] = useState("Todos");
     const [printMode, setPrintMode] = useState("quote");
@@ -1580,9 +1440,9 @@ export default function App() {
     return (<>
       <ReferralTracker />
 
-      <div className="app-shell">
+      <div className={`app-shell${sidebarCollapsed ? " pro-sidebar-collapsed" : ""}`}>
 
-        <aside className={`sidebar ${drawer ? "sidebar--open" : ""}`}>
+        <aside id="cf-main-sidebar" className={`sidebar ${drawer ? "sidebar--open" : ""}`}>
 
           <button className="brand" onClick={() => navigate("inicio")} aria-label="Página inicial">
 
@@ -1607,7 +1467,7 @@ export default function App() {
             <p className="nav-label">ESPAÇO</p>
           
 <a
-  href="/?pagina=planos"
+  href="/plans"
   className="nav-item"
   aria-label="Ver planos e assinaturas"
 >
@@ -1620,7 +1480,7 @@ export default function App() {
 
             <nav aria-label="Navegação principal">
 
-              {MENU.map((item) => (<button key={item.id} onClick={() => navigate(item.id)} className={`nav-item ${page === item.id
+              {MENU.map((item) => (<button key={item.id} onClick={() => navigate(item.id)} title={item.label} aria-current={page === item.id ? "page" : undefined} className={`nav-item ${page === item.id
                 ? "nav-item--active"
                 : ""}`}>
 
@@ -1645,31 +1505,9 @@ export default function App() {
 
           <div className="sidebar-bottom">
 
-            <div className="sidebar-note">
-
-              <span className="note-dot"/>
-
-              <strong>
-
-                Versão de desenvolvimento
-
-              </strong>
-
-              <p>
-
-                Ferramentas disponíveis para
-
-                testes. Não é um serviço
-
-                comercial ativo.
-
-              </p>
-
-            </div>
-
             <span className="sidebar-version">
 
-              PROJETO / 003
+              PROJETO / V4
 
             </span>
 
@@ -1684,8 +1522,11 @@ export default function App() {
           <header className="app-topbar">
 
             <div className="topbar-left">
+              <button type="button" className="pro-sidebar-toggle" aria-label={sidebarCollapsed ? "Expandir menu lateral" : "Recolher menu lateral"} aria-expanded={!sidebarCollapsed} aria-controls="cf-main-sidebar" title={sidebarCollapsed ? "Expandir menu" : "Recolher menu"} onClick={() => setSidebarCollapsed((value) => !value)}>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>{sidebarCollapsed ? <path d="m13 9 3 3-3 3"/> : <path d="m16 9-3 3 3 3"/>}</svg>
+              </button>
 
-              <button className="mobile-menu" aria-label="Abrir menu" onClick={() => setDrawer(true)}>
+              <button className="mobile-menu" aria-label="Abrir menu" aria-expanded={drawer} aria-controls="cf-main-sidebar" onClick={() => setDrawer(true)}>
 
                 <Icon name="menu"/>
 
@@ -1705,7 +1546,7 @@ export default function App() {
 
               <span className="topbar-tag">
 
-                AMBIENTE LOCAL
+                ESPAÇO DE TRABALHO
 
               </span>
 
@@ -1757,11 +1598,7 @@ export default function App() {
 
           <footer className="app-footer">
 
-            <span>
-
-              Central de Ferramentas
-
-            </span>
+            <span><a href="/">Central de Ferramentas</a></span>
 
             <span>
 

@@ -499,7 +499,7 @@ export default function ProductServiceLibrary({
               </p>
             </div>
 
-            <a href="/?pagina=planos">
+            <a href="/plans">
               Conhecer os planos
             </a>
           </div>

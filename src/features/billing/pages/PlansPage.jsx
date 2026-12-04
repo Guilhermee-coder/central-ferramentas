@@ -235,7 +235,7 @@ export default function PlansPage() {
           <nav className="cfp-header__nav" aria-label="Navegação da página de planos">
             <a href="#comparar">Comparar planos</a>
             <a href="#duvidas">Perguntas frequentes</a>
-            <a className="cfp-header__back" href="/">Voltar à plataforma <Arrow /></a>
+            <a className="cfp-header__back" href="/home">Voltar à plataforma <Arrow /></a>
           </nav>
         </header>
 
@@ -265,7 +265,7 @@ export default function PlansPage() {
             {billing.error && <div className="cfp-error" role="alert">{billing.error}<button type="button" onClick={() => void billing.refresh()}>Tentar novamente</button></div>}
 
             <div className="cfp-pricing__grid">
-              <PricingCard eyebrow="01 / ACESSO ESSENCIAL" title="Gratuito" price="R$ 0" interval="para começar" description="Recursos objetivos para produzir documentos e organizar tarefas comuns." badge="Disponível" action={<a className="cfp-button cfp-button--outline" href="/">Usar gratuitamente <Arrow /></a>} footer="Sem cobrança. Os arquivos continuam sob seu controle no navegador.">
+              <PricingCard eyebrow="01 / ACESSO ESSENCIAL" title="Gratuito" price="R$ 0" interval="para começar" description="Recursos objetivos para produzir documentos e organizar tarefas comuns." badge="Disponível" action={<a className="cfp-button cfp-button--outline" href="/home">Usar gratuitamente <Arrow /></a>} footer="Sem cobrança. Os arquivos continuam sob seu controle no navegador.">
                 <h4>O que você já pode usar</h4>
                 <ul>{FREE_FEATURES.map((item) => <li key={item}><Check /><span>{item}</span></li>)}</ul>
               </PricingCard>
@@ -294,7 +294,7 @@ export default function PlansPage() {
               {billing.loading ? <p>Consultando seu acesso no Supabase…</p> : premium?.is_courtesy ? <p>Premium de cortesia ativo. O acesso é independente das cobranças.</p> : premium ? <p>Premium ativo até <strong>{formatDate(premium.paid_until)}</strong>. O acesso é reconhecido a partir dos dados confirmados pelo servidor.</p> : hasBillingHistory ? <p>Encontramos um histórico de assinatura nesta conta. O gerenciamento de pagamentos está em atualização.</p> : billing.user ? <p>Você está conectado e não possui uma assinatura Premium ativa nesta conta.</p> : <p>Entre na sua conta na plataforma para consultar os pagamentos e gerenciar as assinaturas existentes.</p>}
             </div>
             <div className="cfp-account__actions">
-              <a href="/" className="cfp-button cfp-button--outline">{billing.user ? "Voltar às ferramentas" : "Entrar ou criar conta"} <Arrow /></a>
+              <a href="/home" className="cfp-button cfp-button--outline">{billing.user ? "Voltar às ferramentas" : "Entrar ou criar conta"} <Arrow /></a>
               <button type="button" className="cfp-account__refresh" disabled={billing.loading} onClick={() => void billing.refresh()}>Atualizar situação da assinatura</button>
             </div>
           </section>
@@ -304,7 +304,7 @@ export default function PlansPage() {
             <div className="cfp-table-wrap"><table className="cfp-table"><thead><tr><th scope="col">Funcionalidade</th><th scope="col">Gratuito</th><th scope="col">Premium</th></tr></thead><tbody>{COMPARISON.map((item) => <tr key={item.label}><th scope="row">{item.label}</th><td>{item.free}</td><td>{item.premium}</td></tr>)}</tbody></table></div>
           </section>
 
-          <section className="cfp-guidance" aria-labelledby="cfp-guidance-title"><div><p className="cfp-overline">COMO FUNCIONA</p><h2 id="cfp-guidance-title">Primeiro a utilidade. Depois a assinatura.</h2></div><p>O objetivo não é cobrar por recursos que ainda não existem. Vamos validar o salvamento em nuvem, a personalização dos documentos e a proteção das funcionalidades Premium antes de habilitar pagamentos reais.</p><a href="/" className="cfp-guidance__link">Explorar ferramentas <Arrow /></a></section>
+          <section className="cfp-guidance" aria-labelledby="cfp-guidance-title"><div><p className="cfp-overline">COMO FUNCIONA</p><h2 id="cfp-guidance-title">Primeiro a utilidade. Depois a assinatura.</h2></div><p>O objetivo não é cobrar por recursos que ainda não existem. Vamos validar o salvamento em nuvem, a personalização dos documentos e a proteção das funcionalidades Premium antes de habilitar pagamentos reais.</p><a href="/home" className="cfp-guidance__link">Explorar ferramentas <Arrow /></a></section>
 
           <section id="duvidas" className="cfp-faq" aria-labelledby="cfp-faq-title"><div className="cfp-section-heading"><div><p className="cfp-overline">PERGUNTAS FREQUENTES</p><h2 id="cfp-faq-title">Tudo de forma clara.</h2></div></div><div className="cfp-faq__list">{FAQ.map((item) => <details key={item.question}><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div></section>
         </main>

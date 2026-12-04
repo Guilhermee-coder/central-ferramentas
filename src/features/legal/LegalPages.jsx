@@ -36,7 +36,7 @@ export default function LegalPages() {
     document.title = `${title} | Central de Ferramentas`;
   }, [title]);
   return <div className="cf-legal">
-    <header className="cf-legal-header"><a href="/">Central de Ferramentas</a><a href="/">Voltar às ferramentas</a></header>
+    <header className="cf-legal-header"><a href="/">Central de Ferramentas</a><a href="/home">Voltar às ferramentas</a></header>
     <div className="cf-legal-layout">
       <nav aria-label="Informações da plataforma" className="cf-legal-nav">
         {pages.map(([id, label]) => <a key={id} href={`/?pagina=${id}`} aria-current={page === id ? 'page' : undefined}>{label}</a>)}
