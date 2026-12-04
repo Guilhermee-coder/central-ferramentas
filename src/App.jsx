@@ -1,4 +1,14 @@
+import { supabase } from "./lib/supabaseClient";
+import PlatformAnnouncement from "./features/settings/PlatformAnnouncement";
 import AuthPanel from "./components/AuthPanel";
+import AffiliatePanel, { AffiliateAccess } from "./components/AffiliatePanel";
+import ReferralTracker from "./components/ReferralTracker";
+import CloudBudgetManager from "./features/budgets/components/CloudBudgetManager";
+import ProductServiceLibrary from "./features/budgets/components/ProductServiceLibrary";
+import { usePdfQuota } from "./features/exports/usePdfQuota";
+import PdfQuotaBanner from "./features/exports/PdfQuotaBanner";
+import BrandStudio from "./features/budgets/branding/BrandStudio";
+import { BRAND_PALETTES, normalizeBrandProfile, usePremiumBranding } from "./features/budgets/branding/usePremiumBranding";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 /*
@@ -6,6 +16,8 @@ import "./App.css";
  * Orçamentos e planilhas permanecem salvos localmente.
  * Exportação PDF continua pela impressão do navegador.
  */
+
+
 const MENU = [
     { id: "inicio", label: "Visão geral", icon: "home" },
     { id: "orcamentos", label: "Orçamentos", icon: "file" },
@@ -169,6 +181,84 @@ const initialQuote = {
         },
     ],
 };
+/* =========================================
+   FORMATOS DE ORÇAMENTO NA NUVEM
+
+   A versão é gravada junto com os dados para que
+   futuras alterações no formulário não corrompam
+   os orçamentos antigos.
+========================================= */
+const QUOTE_SNAPSHOT_SCHEMA = "central-ferramentas/quote";
+const QUOTE_SNAPSHOT_VERSION = 1;
+const MAX_CLOUD_QUOTE_LINES = 200;
+
+function normalizeCloudQuote(candidate) {
+    if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) {
+        throw new Error("O orçamento salvo não contém dados válidos.");
+    }
+
+    // Apenas as propriedades usadas no formulário são restauradas.
+    // Assim, conteúdo inesperado no JSON não altera o estado do app.
+    const fields = ["company", "customer", "title", "number", "date", "valid", "notes", "discount"];
+    const cleaned = {};
+
+    for (const field of fields) {
+        if (typeof candidate[field] !== "string") {
+            throw new Error(`O campo ${field} do orçamento salvo é inválido.`);
+        }
+        cleaned[field] = candidate[field];
+    }
+
+    if (!Array.isArray(candidate.lines) ||
+        candidate.lines.length < 1 ||
+        candidate.lines.length > MAX_CLOUD_QUOTE_LINES) {
+        throw new Error("A quantidade de itens do orçamento salvo é inválida.");
+    }
+
+    const seenIds = new Set();
+    cleaned.lines = candidate.lines.map((line, index) => {
+        if (!line || typeof line !== "object" || Array.isArray(line) ||
+            typeof line.description !== "string" ||
+            typeof line.quantity !== "string" ||
+            typeof line.price !== "string") {
+            throw new Error(`O item ${index + 1} do orçamento salvo é inválido.`);
+        }
+
+        // IDs únicos mantêm estáveis os componentes React ao restaurar.
+        let id = typeof line.id === "string" && line.id.length <= 80
+            ? line.id
+            : "";
+        if (!id || seenIds.has(id)) id = uid();
+        seenIds.add(id);
+
+        return {
+            id,
+            description: line.description,
+            quantity: line.quantity,
+            price: line.price,
+        };
+    });
+
+    return cleaned;
+}
+
+function createCloudQuoteSnapshot(currentQuote) {
+    return {
+        schema: QUOTE_SNAPSHOT_SCHEMA,
+        version: QUOTE_SNAPSHOT_VERSION,
+        quote: normalizeCloudQuote(currentQuote),
+    };
+}
+
+function readCloudQuoteSnapshot(snapshot) {
+    if (!snapshot || typeof snapshot !== "object" ||
+        snapshot.schema !== QUOTE_SNAPSHOT_SCHEMA ||
+        snapshot.version !== QUOTE_SNAPSHOT_VERSION) {
+        throw new Error("Formato de orçamento não reconhecido. Nenhum dado foi alterado.");
+    }
+    return normalizeCloudQuote(snapshot.quote);
+}
+
 const initialRows = [
     { id: "s1", name: "", quantity: "1", price: "0" },
     { id: "s2", name: "", quantity: "1", price: "0" },
@@ -226,29 +316,32 @@ function PageHeading({ eyebrow, title, description, actions, }) {
    DOCUMENTO PROFISSIONAL
 
 ========================================= */
-function QuoteDocument({ quote, total, subtotal, discount, }) {
-    return (<article className="document-paper" aria-label="Prévia da proposta comercial">
-
+function QuoteDocument({ quote, total, subtotal, discount, brand = null }) {
+    const visual = brand ? normalizeBrandProfile(brand) : null;
+    const brandName = visual?.businessName || quote.company || "Sua empresa";
+    const brandAccent = visual ? BRAND_PALETTES[visual.palette]?.color : undefined;
+    const docClassName = visual
+        ? `document-paper cf-doc cf-doc--${visual.template}`
+        : "document-paper";
+    return (<article className={docClassName}
+        style={visual ? { "--cf-doc-accent": brandAccent } : undefined}
+        aria-label="Prévia da proposta comercial">
+       
       <div className="paper-topline"/>
 
       <div className="paper-head">
 
         <div className="paper-brand">
 
-          <span className="paper-brand-mark">
+          {visual?.logoDataUrl
+            ? <img className="cf-doc__logo" src={visual.logoDataUrl}
+                alt={`Logotipo de ${brandName}`}/>
+            : <span className="paper-brand-mark">{brandName.slice(0, 1).toUpperCase()}</span>}
 
-            {(quote.company || "E")
-            .slice(0, 1)
-            .toUpperCase()}
-
-          </span>
-
-          <div>
-
-            <strong>{quote.company || "Sua empresa"}</strong>
-
+          <div className="cf-doc__business">
+            <strong>{brandName}</strong>
             <small>PROPOSTA COMERCIAL</small>
-
+            {visual?.tagline && <span className="cf-doc__tagline">{visual.tagline}</span>}
           </div>
 
         </div>
@@ -402,7 +495,7 @@ function QuoteDocument({ quote, total, subtotal, discount, }) {
 
       <div className="paper-footer">
 
-        <span>{quote.company || "Sua empresa"}</span>
+        <span>{brandName}</span>
 
         <span>
 
@@ -413,6 +506,14 @@ function QuoteDocument({ quote, total, subtotal, discount, }) {
         </span>
 
       </div>
+
+      {visual && (visual.phone || visual.email || visual.address) && (
+        <div className="cf-doc__contact">
+          {visual.phone && <span>{visual.phone}</span>}
+          {visual.email && <span>{visual.email}</span>}
+          {visual.address && <span>{visual.address}</span>}
+        </div>
+      )}
 
     </article>);
 }
@@ -631,7 +732,7 @@ function Home({ open, setQuery, query, filter, setFilter, inputRef, }) {
    GERADOR DE ORÇAMENTOS
 
 ========================================= */
-function QuoteTool({ quote, setQuote, total, subtotal, discount, print, }) {
+function QuoteTool({ quote, setQuote, total, subtotal, discount, print, brand, quotaPanel }) {
     const set = (key, value) => setQuote((old) => ({
         ...old,
         [key]: value,
@@ -667,6 +768,8 @@ function QuoteTool({ quote, setQuote, total, subtotal, discount, print, }) {
             Exportar em PDF
 
           </Button>}/>
+
+      {quotaPanel}
 
       <div className="workspace-grid">
 
@@ -832,7 +935,7 @@ function QuoteTool({ quote, setQuote, total, subtotal, discount, print, }) {
 
           <div className="preview-stage">
 
-            <QuoteDocument quote={quote} total={total} subtotal={subtotal} discount={discount}/>
+            <QuoteDocument quote={quote} total={total} subtotal={subtotal} discount={discount} brand={brand}/>
 
           </div>
 
@@ -853,20 +956,14 @@ function SheetTool({ rows, setRows }) {
         : row));
     const total = rows.reduce((sum, row) => sum + n(row.quantity) * n(row.price), 0);
     const exportCsv = () => {
-      
-const safe = (value) => {
-  let text = String(value ?? "");
-
-  // Protege contra fórmulas em arquivos CSV.
-  const primeiro = text.trimStart().charAt(0);
-
-  if (["=", "+", "-", "@"].includes(primeiro)) {
-    text = "'" + text;
-  }
-
-  return '"' + text.replace(/"/g, '""') + '"';
-};
-
+        const safe = (value) => {
+            let text = String(value ?? "");
+            const first = text.trimStart().charAt(0);
+            if (["=", "+", "-", "@"].includes(first)) {
+                text = "'" + text;
+            }
+            return '"' + text.replace(/"/g, '""') + '"';
+        };
         const lines = [
             "Item;Quantidade;Valor unitário;Total",
             ...rows.map((r) => [
@@ -1146,7 +1243,7 @@ function CalculatorTool() {
    IMAGENS PARA PDF
 
 ========================================= */
-function ImageTool({ images, setImages, print, }) {
+function ImageTool({ images, setImages, print, quotaPanel }) {
     const input = useRef(null);
     const addFiles = (event) => {
         const files = [
@@ -1191,6 +1288,8 @@ function ImageTool({ images, setImages, print, }) {
             Gerar PDF
 
           </Button>}/>
+
+      {quotaPanel}
 
       <div className="image-workspace">
 
@@ -1316,6 +1415,52 @@ export default function App() {
     const [filter, setFilter] = useState("Todos");
     const [printMode, setPrintMode] = useState("quote");
     const [quote, setQuote] = useState(() => readSaved("central-quote-v3", initialQuote));
+    const branding = usePremiumBranding();
+    const quota = usePdfQuota(branding.access.userId);
+    const [adminAccess, setAdminAccess] = useState(null);
+    useEffect(() => {
+        let active = true;
+        let revision = 0;
+        let timer;
+        async function checkAdmin() {
+            const current = ++revision;
+            setAdminAccess(null);
+            try {
+                const { data: authData, error: authError } = await supabase.auth.getUser();
+                if (authError || !authData?.user || !active || current !== revision) return;
+                const { data: role, error } = await supabase.rpc("my_admin_role");
+                if (!active || current !== revision) return;
+                if (error) {
+                    console.warn("Falha na consulta da permissão administrativa:", error.code);
+                    return;
+                }
+                if (["founder", "administrator"].includes(role)) {
+                    setAdminAccess({ userId: authData.user.id, role });
+                }
+            } catch (error) {
+                if (active && current === revision) console.warn("Não foi possível consultar a permissão administrativa.");
+            }
+        }
+        void checkAdmin();
+        const { data } = supabase.auth.onAuthStateChange((event) => {
+            if (["INITIAL_SESSION", "SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) {
+                ++revision;
+                setAdminAccess(null);
+                clearTimeout(timer);
+                if (event !== "SIGNED_OUT") timer = setTimeout(() => { if (active) void checkAdmin(); }, 0);
+            }
+        });
+        return () => {
+            active = false;
+            ++revision;
+            clearTimeout(timer);
+            data.subscription.unsubscribe();
+        };
+    }, []);
+
+    const [pdfNotice, setPdfNotice] = useState("");
+    const [pdfPrinting, setPdfPrinting] = useState(false);
+    const pdfPrintLock = useRef(false);
     const [rows, setRows] = useState(() => readSaved("central-sheet-v3", initialRows));
     const [images, setImages] = useState([]);
     const imageRef = useRef([]);
@@ -1369,29 +1514,71 @@ export default function App() {
             behavior: "instant",
         });
     };
-    const printQuote = () => {
-        setPrintMode("quote");
-        setTimeout(() => {
-            window.print();
-        }, 80);
+    // O gerador já usa `quote` como fonte única dos campos e da prévia.
+    // A biblioteca Premium captura esse estado e o restaura sem recriar
+    // campos nem alterar o fluxo de impressão em PDF.
+    const captureCurrentQuote = () => createCloudQuoteSnapshot(quote);
+    const restoreSavedQuote = (snapshot) => {
+        const restoredQuote = readCloudQuoteSnapshot(snapshot);
+        setQuote(restoredQuote);
+        navigate("orcamentos");
     };
-    const printImages = async () => {
-        if (!images.length)
-            return;
-        await Promise.all(images.map((item) => new Promise((resolve) => {
-            const image = new Image();
-            image.onload = resolve;
-            image.onerror = resolve;
-            image.src = item.url;
-        })));
-        setPrintMode("images");
-        setTimeout(() => {
+    // Cada clique nos botões PDF é validado no Supabase antes de imprimir.
+    // A cota é por CONTA e conta tentativas (não PDFs efetivamente salvos).
+    // Impressão manual pelo navegador não pode ser bloqueada com segurança.
+    const printWithQuota = async (kind, prepare) => {
+        if (pdfPrintLock.current) return;
+        pdfPrintLock.current = true;
+        setPdfPrinting(true);
+        setPdfNotice("");
+        try {
+            if (!branding.access.userId) {
+                setPdfNotice("Entre na sua conta para usar as 10 tentativas mensais de PDF.");
+                return;
+            }
+            if (prepare) await prepare();
+            const result = await quota.consume(kind);
+            if (!result.allowed) {
+                setPdfNotice("Você usou as 10 tentativas gratuitas deste mês. Conheça o Premium para continuar exportando pela plataforma.");
+                return;
+            }
+            setPrintMode(kind === "quote" ? "quote" : "images");
+            // O React precisa montar a área imprimível antes de abrir o diálogo.
+            await new Promise((resolve) => setTimeout(resolve, 100));
             window.print();
-        }, 80);
+        } catch (error) {
+            console.error("[pdf-quota] Falha ao iniciar impressão:", error);
+            setPdfNotice(error instanceof Error ? error.message : "Não foi possível iniciar a exportação.");
+        } finally {
+            pdfPrintLock.current = false;
+            setPdfPrinting(false);
+        }
     };
-    const selected = MENU.find((item) => item.id === page)
-        ?.label || "Visão geral";
+    const printQuote = () => printWithQuota("quote");
+    const printImages = () => {
+        if (!images.length) return;
+        return printWithQuota("images", () => Promise.all(
+            images.map((item) => new Promise((resolve) => {
+                const image = new Image();
+                image.onload = resolve;
+                image.onerror = resolve;
+                image.src = item.url;
+            }))
+        ));
+    };
+    const quotaPanel = (
+        <PdfQuotaBanner
+            signedIn={Boolean(branding.access.userId)}
+            usage={quota.usage}
+            loading={quota.loading || branding.access.loading}
+            error={quota.error}
+            notice={pdfNotice}
+            printing={pdfPrinting}
+        />
+    );
+    const selected = page === "parceiros" ? "Área de parceiros" : (MENU.find((item) => item.id === page)?.label || "Visão geral");
     return (<>
+      <ReferralTracker />
 
       <div className="app-shell">
 
@@ -1418,6 +1605,18 @@ export default function App() {
           <div className="sidebar-group">
 
             <p className="nav-label">ESPAÇO</p>
+          
+<a
+  href="/?pagina=planos"
+  className="nav-item"
+  aria-label="Ver planos e assinaturas"
+>
+  <span className="plans-nav-symbol" aria-hidden="true">
+    R$
+  </span>
+
+  <span>Planos e Premium</span>
+</a>
 
             <nav aria-label="Navegação principal">
 
@@ -1432,6 +1631,13 @@ export default function App() {
                   {page === item.id && (<span className="nav-indicator"/>)}
 
                 </button>))}
+              <AffiliateAccess active={page === "parceiros"} onOpen={() => navigate("parceiros")} />
+              {adminAccess?.userId && (
+                <a className="nav-item" href="/?pagina=admin-afiliados">
+                  <Icon name="home" size={18}/><span>Central administrativa</span>
+                </a>
+              )}
+
 
             </nav>
 
@@ -1510,16 +1716,42 @@ export default function App() {
           </header>
 
           <main className="content-inner">
+            <PlatformAnnouncement />
 
             {page === "inicio" && (<Home open={navigate} query={search} setQuery={setSearch} filter={filter} setFilter={setFilter} inputRef={searchRef}/>)}
 
-            {page === "orcamentos" && (<QuoteTool quote={quote} setQuote={setQuote} total={total} subtotal={subtotal} discount={discount} print={printQuote}/>)}
+            {page === "orcamentos" && (<>
+              <QuoteTool quote={quote} setQuote={setQuote} total={total} subtotal={subtotal}
+                discount={discount} print={printQuote} brand={branding.printProfile} quotaPanel={quotaPanel}/>
+              <ProductServiceLibrary
+                access={branding.access}
+                onAddToBudget={(item) => {
+                  setQuote((current) => ({
+                    ...current,
+                    lines: [
+                      ...(Array.isArray(current.lines) ? current.lines : []),
+                      {
+                        id: uid(),
+                        description: item.description
+                          ? `${item.name} — ${item.description}`
+                          : item.name,
+                        quantity: "1",
+                        price: (item.price_cents / 100).toFixed(2),
+                      },
+                    ],
+                  }));
+                }}
+              />
+              <BrandStudio branding={branding}/>
+              <CloudBudgetManager captureBudget={captureCurrentQuote} restoreBudget={restoreSavedQuote}/>
+            </>)}
 
             {page === "planilhas" && (<SheetTool rows={rows} setRows={setRows}/>)}
 
             {page === "calculadora" && (<CalculatorTool />)}
 
-            {page === "imagens" && (<ImageTool images={images} setImages={setImages} print={printImages}/>)}
+            {page === "imagens" && (<ImageTool images={images} setImages={setImages} print={printImages} quotaPanel={quotaPanel}/>)}
+            {page === "parceiros" && (<AffiliatePanel />)}
 
           </main>
 
@@ -1527,13 +1759,13 @@ export default function App() {
 
             <span>
 
-              Ferramentas — nome provisório
+              Central de Ferramentas
 
             </span>
 
             <span>
 
-              Protótipo independente · 2026
+              <a href="/?pagina=termos">Termos</a> · <a href="/?pagina=privacidade">Privacidade</a> · <a href="/?pagina=reembolso">Reembolso</a> · <a href="/?pagina=suporte">Suporte</a>
 
             </span>
 
@@ -1545,7 +1777,7 @@ export default function App() {
 
       <div className="print-root" aria-hidden="true">
 
-        {printMode === "quote" ? (<QuoteDocument quote={quote} subtotal={subtotal} total={total} discount={discount}/>) : (images.map((item, index) => (<section className="print-image-page" key={item.id}>
+        {printMode === "quote" ? (<QuoteDocument quote={quote} subtotal={subtotal} total={total} discount={discount} brand={branding.printProfile}/>) : (images.map((item, index) => (<section className="print-image-page" key={item.id}>
 
               <img src={item.url} alt={`Página ${index + 1}`}/>
 

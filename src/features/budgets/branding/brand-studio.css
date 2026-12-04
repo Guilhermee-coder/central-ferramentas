@@ -1,0 +1,128 @@
+/* CENTRAL DE FERRAMENTAS — Premium Brand Studio + PDF templates
+   Escopo isolado: não redefine classes globais do site. */
+
+.cf-brand-studio {
+  --cf-border: #dde6ee;
+  --cf-ink: #17334d;
+  --cf-subtle: #667b91;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 24px 0;
+  padding: clamp(18px, 2.7vw, 32px);
+  background: #fff;
+  border: 1px solid var(--cf-border);
+  border-radius: 14px;
+  box-shadow: 0 7px 28px rgba(23, 48, 78, 0.045);
+  color: var(--cf-ink);
+  font-family: inherit;
+}
+.cf-brand-studio *, .cf-brand-studio *::before, .cf-brand-studio *::after { box-sizing: border-box; }
+.cf-brand-studio__intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; border-bottom: 1px solid #e6edf2; padding-bottom: 23px; }
+.cf-brand-studio__eyebrow { color: #3e7098; font-size: 10px; font-weight: 800; letter-spacing: 1.65px; }
+.cf-brand-studio__intro h2 { color: #17334d; margin: 8px 0 7px; font-size: clamp(21px, 2.1vw, 26px); letter-spacing: -.7px; }
+.cf-brand-studio__intro p { color: #74879b; margin: 0; font-size: 12.5px; line-height: 1.75; max-width: 620px; }
+.cf-brand-studio__badge { flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 9px 12px; background: #f4f6f8; color: #6c7988; border: 1px solid #e0e6ec; border-radius: 8px; }
+.cf-brand-studio__badge.is-active { color: #236347; background: #edf8f1; border-color: #cae8d6; }
+.cf-brand-studio__locked { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 20px; padding: 16px 18px; border-radius: 9px; background: #f1f6fa; border: 1px solid #dce7ef; }
+.cf-brand-studio__locked > div { flex: 1; min-width: 160px; }
+.cf-brand-studio__locked strong { display: block; font-size: 13px; }
+.cf-brand-studio__locked p { color: #708397; font-size: 12px; line-height: 1.6; margin: 6px 0 0; }
+.cf-brand-studio__locked a, .cf-brand-studio__quiet { color: #275979; text-decoration: none; background: #fff; border: 1px solid #cbdce9; border-radius: 7px; padding: 9px 11px; font-size: 11px; font-weight: 750; }
+.cf-brand-studio__locked .cf-brand-studio__quiet { cursor: pointer; }
+.cf-brand-studio__fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
+.cf-brand-studio__fieldset:disabled { opacity: .6; }
+.cf-brand-studio__section-heading { display: flex; align-items: center; gap: 15px; margin: 28px 0 16px; }
+.cf-brand-studio__section-heading > span { border: 1px solid #d8e5ed; background: #f6f9fb; color: #537998; width: 33px; height: 33px; display: grid; place-items: center; border-radius: 9px; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+.cf-brand-studio__section-heading h3 { color: #1c3955; font-size: 15px; font-weight: 750; margin: 0; }
+.cf-brand-studio__section-heading p { color: #8293a4; font-size: 11px; line-height: 1.5; margin: 4px 0 0; }
+.cf-brand-studio__templates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.cf-brand-studio__template { position: relative; display: flex; min-width: 0; flex-direction: column; cursor: pointer; padding: 13px; border: 1px solid #dfe7ee; border-radius: 11px; background: #fff; transition: box-shadow 140ms, border-color 140ms; }
+.cf-brand-studio__template.is-selected { border-color: #376d99; box-shadow: 0 0 0 2px #376d9921; }
+.cf-brand-studio__template input { position: absolute; top: 13px; right: 13px; accent-color: #245b89; width: 15px; height: 15px; }
+.cf-brand-studio__template-preview { height: 83px; background: #f5f8fb; border: 1px solid #e7edf2; border-radius: 6px; padding: 15px; display: grid; gap: 7px; align-content: start; }
+.cf-brand-studio__template-preview i { height: 5px; border-radius: 2px; background: #bac9d7; width: 65%; }
+.cf-brand-studio__template-preview i:first-child { background: #244a6a; height: 11px; width: 39%; }
+.cf-brand-studio__template-preview i:nth-child(2) { width: 86%; }
+.cf-brand-studio__template-preview i:last-child { width: 52%; }
+.cf-brand-studio__template-preview--editorial { border-top: 8px solid #244a6a; padding-top: 8px; }
+.cf-brand-studio__template-preview--editorial i:first-child { width: 67%; }
+.cf-brand-studio__template-preview--minimal { background: #fff; }
+.cf-brand-studio__template-preview--minimal i:first-child { background: #9aa9b9; width: 27%; height: 5px; }
+.cf-brand-studio__template strong { font-size: 12px; color: #2e4e6b; margin-top: 10px; }
+.cf-brand-studio__template small { font-size: 10px; color: #899aaa; margin-top: 3px; }
+.cf-brand-studio__palettes { display: flex; flex-wrap: wrap; gap: 9px; }
+.cf-brand-studio__palette { display: flex; align-items: center; gap: 9px; cursor: pointer; border: 1px solid #dfe7ef; border-radius: 8px; padding: 9px 11px; font-size: 11px; font-weight: 700; color: #4b6175; }
+.cf-brand-studio__palette.is-selected { border-color: #6d9cbd; background: #f2f8fc; }
+.cf-brand-studio__palette input { width: 14px; height: 14px; accent-color: #245b89; }
+.cf-brand-studio__palette > span { width: 19px; height: 19px; border-radius: 5px; }
+.cf-brand-studio__profile-grid { display: grid; grid-template-columns: minmax(165px, .36fr) minmax(0, 1fr); gap: 24px; }
+.cf-brand-studio__logo-box { display: flex; flex-direction: column; gap: 9px; align-items: stretch; min-width: 0; }
+.cf-brand-studio__logo-preview { min-height: 124px; border: 1px dashed #c7d8e5; border-radius: 9px; background: #f8fbfd; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.cf-brand-studio__logo-preview img { max-width: 100%; max-height: 100px; object-fit: contain; }
+.cf-brand-studio__logo-preview span { color: #91a4b3; font-size: 10px; letter-spacing: 1px; font-weight: 800; }
+.cf-brand-studio__sr-only { position: absolute; width: 1px; height: 1px; opacity: 0; clip-path: inset(50%); }
+.cf-brand-studio__logo-box button { border: 1px solid #cbdce8; background: #fff; color: #315c7a; padding: 10px; border-radius: 7px; font-size: 11px; font-weight: 750; cursor: pointer; }
+.cf-brand-studio__logo-box small { color: #889bad; font-size: 10px; line-height: 1.6; text-align: center; }
+.cf-brand-studio__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cf-brand-studio__fields label { display: flex; flex-direction: column; gap: 7px; color: #52687e; font-size: 11px; font-weight: 700; min-width: 0; }
+.cf-brand-studio__fields label.cf-brand-studio__wide { grid-column: 1 / -1; }
+.cf-brand-studio__fields input { min-width: 0; width: 100%; border: 1px solid #d6e1e9; border-radius: 7px; padding: 11px; background: #fff; color: #203b54; font: inherit; font-size: 12px; font-weight: 450; }
+.cf-brand-studio__fields input:focus { outline: 2px solid #88b3d2; outline-offset: 1px; }
+.cf-brand-studio__footer { display: flex; gap: 15px; justify-content: space-between; align-items: center; margin-top: 27px; border-top: 1px solid #e7edf2; padding-top: 20px; flex-wrap: wrap; }
+.cf-brand-studio__footer > div:first-child { display: flex; flex-direction: column; gap: 5px; }
+.cf-brand-studio__footer strong { color: #36546c; font-size: 12px; }
+.cf-brand-studio__footer small { color: #91a0af; font-size: 11px; }
+.cf-brand-studio__buttons { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cf-brand-studio__buttons button { padding: 12px 15px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 11px; font-weight: 750; }
+.cf-brand-studio__reset { background: #fff; color: #45637b; border: 1px solid #dae4ec; }
+.cf-brand-studio__save { color: #fff; background: #214c72; border: 1px solid #214c72; }
+.cf-brand-studio__buttons button:disabled { opacity: .5; cursor: not-allowed; }
+.cf-brand-studio__alert, .cf-brand-studio__success { margin: 15px 0 0; padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.6; }
+.cf-brand-studio__alert { background: #fff3f3; border: 1px solid #f1d0d0; color: #993e3e; }
+.cf-brand-studio__success { background: #eff9f3; border: 1px solid #cce8d5; color: #296545; }
+
+/* Impressão: estilos únicos, aplicados somente ao documento com Premium ativo.
+   As regras padrão da V3 para .document-paper permanecem preservadas. */
+.cf-doc { --cf-doc-accent: #173b61; --cf-doc-soft: #edf3f7; }
+.cf-doc .paper-topline { background: var(--cf-doc-accent) !important; }
+.cf-doc .paper-brand-mark { background: var(--cf-doc-accent); color: #fff; }
+.cf-doc .paper-id strong, .cf-doc .paper-title-block h2 { color: var(--cf-doc-accent); }
+.cf-doc .paper-grand-total { background: var(--cf-doc-accent); color: #fff; }
+.cf-doc .paper-grand-total strong, .cf-doc .paper-grand-total span { color: #fff; }
+.cf-doc .cf-doc__logo { max-width: 125px; max-height: 64px; object-fit: contain; flex-shrink: 0; }
+.cf-doc .cf-doc__business { min-width: 0; }
+.cf-doc .cf-doc__business strong, .cf-doc .cf-doc__business small { display: block; overflow-wrap: anywhere; }
+.cf-doc .cf-doc__tagline { margin-top: 3px; color: #718499; font-size: 10px; line-height: 1.4; }
+.cf-doc .cf-doc__contact { display: flex; gap: 10px; flex-wrap: wrap; padding: 10px 0 3px; font-size: 10px; color: #5e7083; border-top: 1px solid #dfe7ee; overflow-wrap: anywhere; }
+.cf-doc .cf-doc__contact span:not(:last-child)::after { content: '·'; padding-left: 10px; color: #a5b5c5; }
+.cf-doc--editorial { border-top: 7px solid var(--cf-doc-accent); }
+.cf-doc--editorial .paper-topline { height: 0; }
+.cf-doc--editorial .paper-title-block { border-left: 4px solid var(--cf-doc-accent); padding-left: 16px; }
+.cf-doc--editorial .paper-head { padding-bottom: 20px; }
+.cf-doc--minimal .paper-topline { background: #cad5dc !important; height: 2px; }
+.cf-doc--minimal .paper-brand-mark { background: #e8eef2; color: var(--cf-doc-accent); }
+.cf-doc--minimal .paper-grand-total { background: transparent; border-top: 2px solid var(--cf-doc-accent); }
+.cf-doc--minimal .paper-grand-total strong, .cf-doc--minimal .paper-grand-total span { color: var(--cf-doc-accent); }
+.cf-doc--minimal .paper-title-block { background: transparent; }
+
+@media (max-width: 720px) {
+  .cf-brand-studio__intro, .cf-brand-studio__footer { flex-direction: column; align-items: stretch; }
+  .cf-brand-studio__templates { gap: 8px; }
+  .cf-brand-studio__template { padding: 8px; }
+  .cf-brand-studio__template-preview { height: 65px; padding: 10px; }
+  .cf-brand-studio__profile-grid { grid-template-columns: 1fr; }
+  .cf-brand-studio__fields { grid-template-columns: 1fr; }
+  .cf-brand-studio__buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cf-brand-studio__buttons button { min-width: 0; }
+}
+@media print {
+  .cf-brand-studio { display: none !important; }
+  .cf-doc .paper-topline, .cf-doc .paper-grand-total, .cf-doc .paper-brand-mark {
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .cf-doc .cf-doc__contact { break-inside: avoid; }
+  .cf-doc .cf-doc__logo { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-brand-studio__template { transition: none; }
+}

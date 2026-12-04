@@ -2182,3 +2182,106 @@ textarea:focus-visible {
     object-fit: contain;
   }
 }
+
+/* Acesso à página de planos no menu da V3 */
+
+.plans-nav-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+a.nav-item {
+  text-decoration: none;
+}
+
+a.nav-item:focus-visible {
+  outline: 2px solid #9cc4ff;
+  outline-offset: 2px;
+}
+/* Atualização 08 — refinamento visual apenas para telas.
+   A folha de impressão e as regras de negócio permanecem intactas. */
+@media screen {
+  .app-shell { --canvas: #f5f7fa; }
+  .app-shell .sidebar { padding-top: 25px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #415872 #0d1d30; }
+  .app-shell .sidebar-group { margin-top: 39px; }
+  .app-shell .sidebar-bottom { padding-top: 22px; }
+  .app-shell .nav-item { font-size: 13px; min-height: 46px; border-radius: 8px; }
+  .app-shell .nav-item--active { background: #24456c; border-color: #3a597d; }
+  .app-shell .sidebar .nav-item:focus-visible,
+  .app-shell .sidebar .brand:focus-visible { outline: 2px solid #a5c9ee; outline-offset: -2px; }
+  .app-shell .app-topbar { gap: 14px; }
+  .app-shell .topbar-left, .app-shell .topbar-right { min-width: 0; gap: 12px; }
+  .app-shell .breadcrumb { font-size: 13px; overflow-wrap: anywhere; }
+  .app-shell .home-intro { min-height: 0; margin-top: 28px; padding: clamp(25px, 4vw, 48px); gap: 32px; border: 1px solid #dce4ed; border-radius: 16px; background: #fff; }
+  .app-shell .intro-copy { padding-top: 0; min-width: 0; }
+  .app-shell .intro-copy h1 { font-family: inherit; font-size: clamp(30px, 3.9vw, 58px); font-weight: 730; letter-spacing: -.045em; line-height: 1.13; }
+  .app-shell .intro-copy h1 em { font-style: normal; font-weight: inherit; color: #315d93; }
+  .app-shell .intro-copy > p:not(.eyebrow) { color: #4d6075; font-size: 15px; line-height: 1.7; }
+  .app-shell .intro-link { padding: 12px 17px; border: 1px solid #173957; border-radius: 8px; background: #173957; color: #fff; min-height: 44px; gap: 18px; }
+  .app-shell .intro-link:hover { background: #254f78; border-color: #254f78; }
+  .app-shell .aside-line > span { color: #50677e; }
+  .app-shell .aside-footnote { color: #596e83; }
+  .app-shell .catalog { padding-top: 34px; }
+  .app-shell .section-head h2, .app-shell .page-heading h1 { font-family: inherit; font-weight: 720; letter-spacing: -.035em; }
+  .app-shell .section-head h2 { font-size: clamp(23px, 2.65vw, 34px); }
+  .app-shell .catalog-toolbar { margin-top: 23px; gap: 12px; }
+  .app-shell .tabs { gap: 18px; }
+  .app-shell .tabs button { font-size: 13px; min-height: 44px; padding-bottom: 10px; color: #52667a; }
+  .app-shell .tabs button.active { color: #173957; }
+  .app-shell .search-box { border-radius: 8px; min-height: 44px; }
+  .app-shell .search-box input { font-size: 13px; }
+  .app-shell .search-box input::placeholder { color: #64748b; }
+  .app-shell .tool-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 16px 0; border-bottom: 0; }
+  .app-shell .tool-row { grid-template-columns: 48px minmax(0,1fr) 24px; grid-template-rows: auto auto; align-content: center; column-gap: 13px; row-gap: 8px; padding: 19px; min-height: 146px; border: 1px solid #dce4ed; border-radius: 12px; background: #fff; transition: background .15s, border-color .15s, box-shadow .15s; }
+  .app-shell .tool-row:hover { border-color: #819dbd; background: #fbfdff; box-shadow: 0 3px 12px #152c4710; }
+  .app-shell .tool-number { display: none; }
+  .app-shell .tool-glyph { grid-column: 1; grid-row: 1 / 3; align-self: start; width: 46px; height: 46px; background: #edf3fa; border-color: #e0e9f4; color: #28527f; border-radius: 10px; }
+  .app-shell .tool-text { grid-column: 2; grid-row: 1; min-width: 0; gap: 5px; }
+  .app-shell .tool-text strong { font-size: 16px; overflow-wrap: anywhere; }
+  .app-shell .tool-text small { font-size: 13px; color: #52667a; }
+  .app-shell .tool-type { display: block; grid-column: 2; grid-row: 2; justify-self: start; font-size: 11px; color: #405d7c; }
+  .app-shell .tool-action { grid-column: 3; grid-row: 1 / 3; }
+  .app-shell .empty-state { grid-column: 1 / -1; background: #fff; border: 1px dashed #ccd8e5; border-radius: 10px; }
+  .app-shell .catalog-foot { padding-top: 10px; color: #596e83; }
+  .app-shell .editor, .app-shell .preview-panel { border-radius: 12px; }
+  .app-shell .button, .app-shell .auth-entry, .app-shell .auth-signout { border-radius: 8px; min-height: 44px; }
+  .app-shell .mobile-menu { width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px; }
+  .app-shell .auth-account { gap: 8px; }
+}
+@media screen and (max-width: 1250px) {
+  .app-shell .home-intro { grid-template-columns: minmax(0,1fr) 190px; }
+}
+@media screen and (max-width: 720px) {
+  .app-shell .home-intro { margin-top: 17px; padding: 25px 19px; }
+  .app-shell .intro-copy h1 { font-size: clamp(29px,7vw,42px); }
+  .app-shell .intro-copy > p:not(.eyebrow) { font-size: 14px; margin-top: 15px; }
+  .app-shell .intro-copy .eyebrow { margin-bottom: 15px; }
+  .app-shell .tool-list { grid-template-columns: minmax(0,1fr); }
+  .app-shell .tool-row { min-height: 120px; padding: 15px; }
+  .app-shell .auth-account > span:first-child { max-width: 95px; }
+  .app-shell .app-topbar { padding-left: 14px; padding-right: 14px; }
+}
+@media screen and (max-width: 440px) {
+  .app-shell .app-topbar { flex-wrap: wrap; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+  .app-shell .topbar-left { flex: 1 1 140px; }
+  .app-shell .topbar-right { margin-left: auto; }
+  .app-shell .tabs { gap: 12px; }
+  .app-shell .auth-account > span:first-child { max-width: 82px; }
+  .app-shell .sidebar { width: min(252px,88vw); min-width: 0; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .app-shell .nav-item, .app-shell .tool-row, .app-shell .sidebar, .app-shell .button { transition: none; }
+  .app-shell .button:hover:not(:disabled) { transform: none; }
+}
+
+.app-footer { flex-wrap: wrap; }
+.app-footer a { color: #385b79; font-weight: 600; }
+.app-footer a:focus-visible { outline: 2px solid #2672bc; outline-offset: 3px; }

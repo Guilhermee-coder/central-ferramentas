@@ -1,0 +1,405 @@
+
+/*
+ * ============================================================
+ * CENTRAL DE FERRAMENTAS
+ * Affiliate Turnstile Styles
+ * Version: 2.2.0
+ * ============================================================
+ *
+ * Component-scoped styles.
+ * No global layout overrides.
+ * Responsive design and accessible focus states.
+ * ============================================================
+ */
+
+/* ------------------------------------------------------------
+ * DESIGN TOKENS
+ * ------------------------------------------------------------ */
+
+.affiliate-turnstile,
+.affiliate-turnstile-alert {
+  --turnstile-navy: #173650;
+  --turnstile-ink: #20374b;
+  --turnstile-muted: #718498;
+  --turnstile-border: #dfe7ef;
+  --turnstile-surface: #ffffff;
+  --turnstile-danger: #b44545;
+  --turnstile-radius: 14px;
+
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------
+ * CHALLENGE CONTAINER
+ * ------------------------------------------------------------ */
+
+.affiliate-turnstile {
+  position: fixed;
+  z-index: 9999;
+  right: 24px;
+  bottom: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+
+  width: min(390px, calc(100vw - 32px));
+  padding: 24px;
+
+  background: var(--turnstile-surface);
+  border: 1px solid var(--turnstile-border);
+  border-radius: var(--turnstile-radius);
+
+  color: var(--turnstile-ink);
+
+  box-shadow:
+    0 8px 24px rgb(15 40 66 / 7%),
+    0 24px 64px rgb(15 40 66 / 14%);
+
+  animation:
+    affiliate-turnstile-enter 0.22s ease-out;
+}
+
+/* ------------------------------------------------------------
+ * HEADER
+ * ------------------------------------------------------------ */
+
+.affiliate-turnstile__header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.affiliate-turnstile__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+
+  color: #2874ad;
+  background: #eef5fb;
+
+  border: 1px solid #dfeaf3;
+  border-radius: 11px;
+}
+
+.affiliate-turnstile__eyebrow {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #7391aa;
+  font-size: 9px;
+  font-weight: 750;
+
+  line-height: 1.4;
+  letter-spacing: 1.45px;
+}
+
+.affiliate-turnstile__header h2 {
+  margin: 0;
+
+  color: var(--turnstile-navy);
+
+  font-size: 16px;
+  font-weight: 700;
+
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+
+/* ------------------------------------------------------------
+ * DESCRIPTION
+ * ------------------------------------------------------------ */
+
+.affiliate-turnstile__description {
+  margin: 0;
+
+  color: var(--turnstile-muted);
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+/* ------------------------------------------------------------
+ * CLOUDFLARE WIDGET
+ * ------------------------------------------------------------ */
+
+.affiliate-turnstile__widget {
+  width: 100%;
+  min-height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  overflow: visible;
+}
+
+.affiliate-turnstile__widget iframe {
+  max-width: 100%;
+}
+
+/* ------------------------------------------------------------
+ * STATUS MESSAGES
+ * ------------------------------------------------------------ */
+
+.affiliate-turnstile__status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin: 0;
+
+  color: #53718a;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.affiliate-turnstile__status::before {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+
+  flex: 0 0 7px;
+
+  border-radius: 50%;
+  background: #4f95c9;
+
+  box-shadow:
+    0 0 0 4px rgb(79 149 201 / 12%);
+}
+
+/* ------------------------------------------------------------
+ * ERROR MESSAGES
+ * ------------------------------------------------------------ */
+
+.affiliate-turnstile__error {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 13px 14px;
+
+  background: #fff5f4;
+  border: 1px solid #f2d9d6;
+  border-radius: 9px;
+}
+
+.affiliate-turnstile__error p {
+  margin: 0;
+
+  flex: 1;
+
+  color: var(--turnstile-danger);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.affiliate-turnstile__error button {
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #8b3434;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  cursor: pointer;
+}
+
+.affiliate-turnstile__error button:hover {
+  color: #b44545;
+}
+
+.affiliate-turnstile__error button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------
+ * FOOTER
+ * ------------------------------------------------------------ */
+
+.affiliate-turnstile__footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid #edf1f5;
+
+  color: #8999a8;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.affiliate-turnstile__dot {
+  flex: 0 0 6px;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: #6ca989;
+}
+
+/* ------------------------------------------------------------
+ * ATTRIBUTION RETRY ALERT
+ * ------------------------------------------------------------ */
+
+.affiliate-turnstile-alert {
+  position: fixed;
+  z-index: 9998;
+
+  right: 24px;
+  bottom: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  width: min(390px, calc(100vw - 32px));
+  padding: 17px 20px;
+
+  background: #fff7f4;
+  border: 1px solid #efd9d1;
+  border-radius: 11px;
+
+  box-shadow:
+    0 10px 35px rgb(38 43 55 / 10%);
+
+  color: #914940;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.affiliate-turnstile-alert button {
+  flex-shrink: 0;
+
+  padding: 9px 12px;
+
+  background: #ffffff;
+  border: 1px solid #e8c8c0;
+  border-radius: 7px;
+
+  color: #914940;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.affiliate-turnstile-alert button:hover {
+  background: #fff0ec;
+}
+
+/* ------------------------------------------------------------
+ * ACCESSIBILITY
+ * ------------------------------------------------------------ */
+
+.affiliate-turnstile button:focus-visible,
+.affiliate-turnstile-alert button:focus-visible {
+  outline: 3px solid #75b1e5;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .affiliate-turnstile {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------
+ * RESPONSIVE DESIGN
+ * ------------------------------------------------------------ */
+
+@media (max-width: 600px) {
+  .affiliate-turnstile,
+  .affiliate-turnstile-alert {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+
+  .affiliate-turnstile {
+    padding: 19px;
+    gap: 14px;
+  }
+
+  .affiliate-turnstile__header h2 {
+    font-size: 15px;
+  }
+
+  .affiliate-turnstile__description {
+    font-size: 11px;
+  }
+
+  .affiliate-turnstile-alert {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .affiliate-turnstile {
+    padding: 15px;
+  }
+
+  .affiliate-turnstile__header {
+    gap: 10px;
+  }
+
+  .affiliate-turnstile__icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+}
+
+/* ------------------------------------------------------------
+ * ENTRY ANIMATION
+ * ------------------------------------------------------------ */
+
+@keyframes affiliate-turnstile-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------
+ * PRINT SAFETY
+ * ------------------------------------------------------------ */
+
+@media print {
+  .affiliate-turnstile,
+  .affiliate-turnstile-alert {
+    display: none !important;
+  }
+}

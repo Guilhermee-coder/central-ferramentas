@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { CATEGORIES, GUIDES, guideStep, advanceGuide, searchArticles, contextualResponse } from '../src/features/support/guides.mjs';
+import { TOPICS, TOPIC_BY_ID, ACTIONS } from '../src/features/support/knowledge.mjs';
+test('categorias cobrem todos os artigos, sem duplicatas',()=>{const ids=CATEGORIES.flatMap(c=>c.topics);assert.equal(new Set(ids).size,ids.length);assert.equal(ids.length,TOPICS.length);for(const id of ids)assert.ok(TOPIC_BY_ID.has(id));});
+for(const [id,guide] of Object.entries(GUIDES))test(`guia ${id}: todas as opções são válidas`,()=>{for(let i=0;i<guide.steps.length;i++){const s=guideStep(id,i);assert.equal(s.guide.total,guide.steps.length);assert.equal(s.guide.index,i);for(const c of s.choices){const r=advanceGuide(id,i,c.value);assert.ok(r,`${id}: ${c.value}`);if(r.kind==='guide')assert.equal(r.guide.index,i+1);for(const action of r.actions??[])assert.ok(ACTIONS[action]);}}});
+test('diagnóstico PDF: fluxo resolvido',()=>{assert.equal(advanceGuide('pdf-error',0,'ok').guide.index,1);assert.equal(advanceGuide('pdf-error',1,'ok').guide.index,2);assert.equal(advanceGuide('pdf-error',2,'done').kind,'resolved');});
+test('diagnóstico PDF: cota e contato',()=>{assert.equal(advanceGuide('pdf-error',0,'quota').id,'quota');assert.equal(advanceGuide('pdf-error',2,'human').kind,'handoff');});
+test('guia recusa identificadores e escolhas inválidas',()=>{assert.equal(guideStep('bogus'),null);assert.equal(guideStep('pdf-error',-1),null);assert.equal(guideStep('pdf-error',99),null);assert.equal(advanceGuide('pdf-error',0,'done'),null);});
+test('busca encontra artigos relevantes, com limite',()=>{assert.ok(searchArticles('PDF').some(t=>t.id==='pdf'));assert.equal(searchArticles('personalizar documentos')[0].id,'brand');assert.ok(searchArticles('comissões').some(t=>t.id==='commission'));assert.ok(searchArticles('pdf orçamento').length<=8);});
+test('busca sem resultado e dados confidenciais',()=>{assert.deepEqual(searchArticles(''),[]);assert.deepEqual(searchArticles('xyzabc'),[]);assert.deepEqual(searchArticles('teste@example.com'),[]);assert.deepEqual(searchArticles('senha: exemplo123'),[]);});
+test('continuidade sugere guia quando a solução não funciona',()=>{assert.equal(contextualResponse('não funcionou','pdf-error').kind,'guide');assert.equal(contextualResponse('não consigo baixar pdf').offerGuide,'pdf-error');assert.equal(contextualResponse('qual é a capital da França').kind,'unknown');});

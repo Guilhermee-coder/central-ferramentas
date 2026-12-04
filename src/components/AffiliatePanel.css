@@ -1,0 +1,19 @@
+.partner-page{padding:44px 0 72px;color:#172b42}
+.partner-header{display:flex;justify-content:space-between;gap:24px;align-items:start;margin-bottom:30px}
+.partner-header h1{margin:10px 0;font:400 clamp(28px,4vw,44px) Georgia,serif;letter-spacing:-.8px}
+.partner-header p:not(.partner-eyebrow){color:#718092;font-size:13px}
+.partner-eyebrow{font-size:10px;color:#8090a1;letter-spacing:1px}
+.partner-status{padding:10px 12px;border:1px solid #d4e2db;background:#f4faf6;color:#39755a;border-radius:5px;font-size:11px;white-space:nowrap}
+.partner-code,.partner-box,.partner-metric{background:#fff;border:1px solid #e0e6eb;border-radius:6px}
+.partner-code{display:grid;gap:10px;padding:24px}.partner-code span,.partner-metric span{font-size:11px;color:#8190a0}.partner-code strong{font-size:25px}
+.partner-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 24px}
+.partner-metric{padding:22px 17px}.partner-metric strong{display:block;font-size:23px;margin-top:15px;overflow-wrap:anywhere}
+.partner-box{margin-bottom:16px;padding:24px}.partner-box h2{margin:0 0 18px;font-size:16px}
+.partner-box button{padding:10px 15px;border:1px solid #d6e0e8;background:#fff;color:#254461;border-radius:4px;cursor:pointer}
+.partner-link{background:#f4f6f8;border:1px solid #e4e9ed;padding:13px;margin-bottom:12px;border-radius:4px;font:12px monospace;overflow-wrap:anywhere}
+.partner-warning{font-size:12px;color:#95682d;line-height:1.7}.partner-footer-note,.partner-message{font-size:13px;color:#8594a4;line-height:1.7}
+.partner-box-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.partner-box-heading h2{margin:0}
+.partner-history-row{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #edf0f2;padding:16px 0;font-size:13px}
+.partner-history-row div{display:grid;gap:6px}.partner-history-row small{color:#8795a3}.partner-error{color:#a94442;font-size:13px}
+@media(max-width:850px){.partner-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.partner-header{flex-direction:column}.partner-metrics{grid-template-columns:1fr}.partner-box,.partner-code{padding:18px}}

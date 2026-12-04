@@ -1,0 +1,553 @@
+
+/*
+ * CENTRAL DE FERRAMENTAS
+ * Biblioteca Premium V1 — Design System
+ */
+
+.cf-catalog {
+  --cat-navy: #193a57;
+  --cat-blue: #245d8a;
+  --cat-muted: #6c8194;
+  --cat-border: #dfe8f1;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  margin: 28px 0;
+  padding: 28px;
+
+  border: 1px solid var(--cat-border);
+  border-radius: 15px;
+
+  background: #fff;
+  color: #243e54;
+  font-family: inherit;
+
+  box-shadow:
+    0 8px 30px rgba(25, 58, 87, 0.045);
+}
+
+.cf-catalog,
+.cf-catalog * {
+  box-sizing: border-box;
+}
+
+.cf-catalog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding-bottom: 25px;
+
+  border-bottom:
+    1px solid var(--cat-border);
+}
+
+.cf-catalog__eyebrow {
+  color: var(--cat-blue);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.cf-catalog__header h2 {
+  margin: 9px 0 8px;
+
+  color: #183650;
+
+  font-size: clamp(20px, 2vw, 25px);
+  letter-spacing: -0.65px;
+  line-height: 1.2;
+}
+
+.cf-catalog__header p {
+  max-width: 630px;
+  margin: 0;
+
+  color: var(--cat-muted);
+
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.cf-catalog__badge {
+  flex-shrink: 0;
+
+  padding: 8px 12px;
+
+  border: 1px solid #d9e3ea;
+  border-radius: 7px;
+
+  background: #f4f7fa;
+  color: #607b8f;
+
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cf-catalog__badge.is-premium {
+  background: #eff8f3;
+  border-color: #cfe7d8;
+  color: #28724e;
+}
+
+.cf-catalog__locked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin-top: 22px;
+  padding: 17px 19px;
+
+  border: 1px solid #d8e6f1;
+  border-radius: 9px;
+
+  background: #f4f8fc;
+}
+
+.cf-catalog__locked strong {
+  display: block;
+
+  font-size: 13px;
+  color: #27516f;
+}
+
+.cf-catalog__locked p {
+  margin: 6px 0 0;
+
+  color: #658299;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cf-catalog__locked a {
+  padding: 10px 13px;
+
+  border-radius: 7px;
+
+  background: #245d8a;
+  color: #fff;
+
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cf-catalog__form {
+  margin-top: 23px;
+  padding: 21px;
+
+  background: #f9fbfd;
+
+  border: 1px solid var(--cat-border);
+  border-radius: 11px;
+}
+
+.cf-catalog__section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  margin-bottom: 17px;
+}
+
+.cf-catalog__section-heading h3 {
+  margin: 0;
+
+  font-size: 16px;
+  color: #1c405e;
+}
+
+.cf-catalog__section-heading span {
+  font-size: 11px;
+  color: #8394a4;
+}
+
+.cf-catalog__section-heading > button {
+  padding: 7px 12px;
+
+  border: 1px solid #d3e0eb;
+  border-radius: 7px;
+
+  background: #fff;
+  color: #315e7d;
+
+  font: inherit;
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.cf-catalog__form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 15px;
+}
+
+.cf-catalog__form-grid label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+
+  font-size: 12px;
+  font-weight: 750;
+  color: #344c60;
+}
+
+.cf-catalog__wide {
+  grid-column: 1 / -1;
+}
+
+.cf-catalog input,
+.cf-catalog select,
+.cf-catalog textarea {
+  display: block;
+
+  width: 100%;
+  min-height: 43px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #cad9e5;
+  border-radius: 7px;
+
+  background: #fff;
+  color: #213a52;
+
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+}
+
+.cf-catalog textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.cf-catalog input:focus,
+.cf-catalog select:focus,
+.cf-catalog textarea:focus {
+  border-color: #659dcc;
+
+  box-shadow:
+    0 0 0 3px rgba(81, 144, 196, 0.12);
+}
+
+.cf-catalog input::placeholder,
+.cf-catalog textarea::placeholder {
+  color: #9aaab8;
+}
+
+.cf-catalog button {
+  font-family: inherit;
+}
+
+.cf-catalog button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cf-catalog button:focus-visible,
+.cf-catalog a:focus-visible {
+  outline: 3px solid #8ebfe8;
+  outline-offset: 2px;
+}
+
+.cf-catalog__form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.cf-catalog__form-actions button {
+  min-height: 41px;
+  padding: 10px 16px;
+
+  border: 1px solid #cbdbe8;
+  border-radius: 7px;
+
+  background: white;
+  color: #315675;
+
+  font-weight: 750;
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.cf-catalog__form-actions .cf-catalog__primary {
+  color: white;
+  background: #245d8a;
+  border-color: #245d8a;
+}
+
+.cf-catalog__primary:hover:not(:disabled),
+.cf-catalog__locked a:hover {
+  background: #194b73;
+}
+
+.cf-catalog__library {
+  margin-top: 28px;
+  padding-top: 24px;
+
+  border-top: 1px solid var(--cat-border);
+}
+
+.cf-catalog__filters {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    minmax(140px, 190px);
+
+  gap: 13px;
+  margin-bottom: 17px;
+}
+
+.cf-catalog__filters label {
+  display: grid;
+  gap: 7px;
+
+  color: #687f93;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cf-catalog__list {
+  display: grid;
+  gap: 10px;
+}
+
+.cf-catalog__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+
+  padding: 17px 18px;
+
+  border: 1px solid #e0e8ef;
+  border-radius: 9px;
+
+  background: #fff;
+}
+
+.cf-catalog__item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cf-catalog__kind {
+  font-size: 10px;
+  font-weight: 800;
+
+  color: #6888a0;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.cf-catalog__item-main h4 {
+  margin: 6px 0;
+
+  overflow-wrap: anywhere;
+
+  font-size: 14px;
+  line-height: 1.4;
+  color: #1c3f5d;
+}
+
+.cf-catalog__item-main p {
+  margin: 5px 0;
+
+  color: #7d8e9d;
+
+  font-size: 12px;
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+}
+
+.cf-catalog__item-main small {
+  font-size: 11px;
+  color: #8b9eab;
+}
+
+.cf-catalog__item-right {
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+
+.cf-catalog__item-right > strong {
+  color: #1c4565;
+
+  font-size: 19px;
+  letter-spacing: -0.5px;
+
+  white-space: nowrap;
+}
+
+.cf-catalog__item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.cf-catalog__item-actions button {
+  min-height: 33px;
+  padding: 7px 10px;
+
+  border: 1px solid #d3e1ec;
+  border-radius: 6px;
+
+  background: #fff;
+  color: #2f5878;
+
+  font-size: 11px;
+  font-weight: 750;
+
+  cursor: pointer;
+}
+
+.cf-catalog__item-actions button:hover:not(:disabled) {
+  background: #f1f7fb;
+}
+
+.cf-catalog__item-actions .cf-catalog__add {
+  color: #fff;
+
+  border-color: #245d8a;
+  background: #245d8a;
+}
+
+.cf-catalog__item-actions .cf-catalog__add:hover:not(:disabled) {
+  background: #194b73;
+}
+
+.cf-catalog__item-actions .cf-catalog__delete {
+  color: #a64d4d;
+  border-color: #efd8d8;
+}
+
+.cf-catalog__item-actions .cf-catalog__delete:hover:not(:disabled) {
+  background: #fff5f5;
+}
+
+.cf-catalog__empty {
+  margin: 0;
+  padding: 28px;
+
+  border: 1px dashed #d6e2ec;
+  border-radius: 9px;
+
+  background: #f9fbfd;
+
+  text-align: center;
+
+  color: #778c9d;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.cf-catalog__more {
+  display: block;
+
+  margin: 18px auto 0;
+  padding: 10px 17px;
+
+  border: 1px solid #cddce8;
+  border-radius: 7px;
+
+  background: #fff;
+  color: #2c587b;
+
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.cf-catalog__error,
+.cf-catalog__success {
+  margin: 17px 0 0;
+  padding: 13px 15px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cf-catalog__error {
+  background: #fff4f4;
+  border: 1px solid #f1d9d9;
+  color: #a04040;
+}
+
+.cf-catalog__success {
+  background: #f0f9f3;
+  border: 1px solid #d4e9dc;
+  color: #32774b;
+}
+
+@media (max-width: 800px) {
+  .cf-catalog {
+    padding: 20px;
+  }
+
+  .cf-catalog__header,
+  .cf-catalog__item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cf-catalog__item-right {
+    justify-items: start;
+  }
+
+  .cf-catalog__item-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 540px) {
+  .cf-catalog__form-grid,
+  .cf-catalog__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-catalog__form {
+    padding: 16px;
+  }
+
+  .cf-catalog__item-actions button {
+    flex: 1;
+  }
+}
+
+@media print {
+  .cf-catalog {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-catalog * {
+    scroll-behavior: auto !important;
+  }
+}

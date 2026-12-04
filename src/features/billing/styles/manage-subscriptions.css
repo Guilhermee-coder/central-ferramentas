@@ -1,0 +1,165 @@
+
+/*
+ * CENTRAL DE FERRAMENTAS
+ * Subscription Management — v2.1
+ */
+
+.cf-subscriptions {
+  width: 100%;
+  max-width: 580px;
+  margin-top: 24px;
+  color: #19344d;
+}
+
+.cf-subscriptions *,
+.cf-subscriptions *::before,
+.cf-subscriptions *::after {
+  box-sizing: border-box;
+}
+
+.cf-subscriptions__panel {
+  margin-top: 16px;
+  padding: 24px;
+
+  background: #ffffff;
+  border: 1px solid #dce5ed;
+  border-radius: 12px;
+
+  box-shadow: 0 8px 28px rgb(17 42 65 / 5%);
+}
+
+.cf-subscriptions__heading h3 {
+  margin: 0 0 8px;
+
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.cf-subscriptions__heading p {
+  margin: 0;
+
+  color: #718294;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cf-subscriptions__list {
+  display: grid;
+  gap: 12px;
+
+  margin-top: 22px;
+}
+
+.cf-subscriptions__item {
+  padding: 18px;
+
+  border: 1px solid #e1e8ef;
+  border-radius: 9px;
+
+  background: #fafcfe;
+}
+
+.cf-subscriptions__item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cf-subscriptions__item-top strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cf-subscriptions__status {
+  padding: 5px 9px;
+
+  color: #426c57;
+  background: #edf6f0;
+  border: 1px solid #dcebe0;
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.cf-subscriptions__item > p {
+  margin: 12px 0;
+
+  color: #708193;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cf-subscriptions__item > p strong {
+  color: #354e63;
+}
+
+.cf-subscriptions__notice {
+  color: #9a7132 !important;
+}
+
+.cf-subscriptions__open {
+  width: 100%;
+  min-height: 40px;
+
+  margin-top: 7px;
+  padding: 10px 15px;
+
+  border: 1px solid #c9d7e2;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #225073;
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.cf-subscriptions__open:hover:not(:disabled) {
+  background: #edf4f9;
+}
+
+.cf-subscriptions__open:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.cf-subscriptions__error {
+  margin: 15px 0 0;
+  padding: 13px;
+
+  color: #a13c3c;
+  background: #fff5f5;
+  border: 1px solid #f0d9d9;
+  border-radius: 8px;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cf-subscriptions button:focus-visible {
+  outline: 3px solid #91c3e8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .cf-subscriptions__panel {
+    padding: 17px;
+  }
+
+  .cf-subscriptions__item {
+    padding: 15px;
+  }
+}
+
+@media print {
+  .cf-subscriptions {
+    display: none;
+  }
+}
